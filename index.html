@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Interio store concept by Oaklines</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#161619;--green:#161619;--green2:#3D3D42;--soft:#77777A;--line:#E6E6E4;--panel:#F6F6F4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:auto}
+body{font-family:Jost,"Century Gothic",Futura,system-ui,sans-serif;background:#fff;color:var(--ink);line-height:1.6;font-size:17px;font-weight:400}
+h1,h2,h3,h4{font-weight:500;line-height:1.12;letter-spacing:-.2px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:1360px;margin:0 auto;padding:0 44px}
+.demo{background:var(--panel);color:var(--soft);font-size:12.5px;text-align:center;padding:7px 14px}
+header{position:sticky;top:0;z-index:30;background:#fff;border-bottom:1px solid var(--line);transition:background .3s,border-color .3s,color .3s}
+.hd{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:76px;padding:0 44px}
+.mn{display:flex;align-items:center;gap:12px;font-size:14px;letter-spacing:.5px;justify-self:start}
+.mn svg,.ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.5}
+.logo img{height:21px;width:auto;filter:brightness(0);transition:filter .3s}
+.tools{display:flex;gap:4px;justify-self:end}
+.ic{position:relative;width:42px;height:42px;display:grid;place-items:center}
+.badge{position:absolute;top:3px;right:1px;background:var(--green);color:#fff;font-size:10.5px;font-weight:600;min-width:17px;height:17px;border-radius:9px;display:grid;place-items:center;padding:0 4px}
+.badge:empty{display:none}
+header.clear{background:transparent;border-color:transparent;color:#fff}
+header.clear .logo img{filter:none}
+header.clear .badge{background:#fff;color:var(--ink)}
+body.home .hero{margin-top:-77px}
+.hero{height:100vh;min-height:560px;background:#222 center/cover no-repeat;color:#fff;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,.08) 55%,rgba(0,0,0,.25))}
+.sls{position:absolute;inset:0;z-index:0}
+.sl{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transform:scale(1.14);transition:opacity 1.6s ease,transform 0s 1.6s}
+.sl.on{opacity:1;transform:scale(1);transition:opacity 1.6s ease,transform 8s linear}
+.sl:nth-child(even){transform-origin:20% 60%}.sl:nth-child(odd){transform-origin:80% 40%}
+.dots{position:absolute;right:44px;bottom:70px;z-index:3;display:flex;gap:8px}
+.dots button{width:44px;height:22px;display:flex;align-items:center}
+.dots i{display:block;width:100%;height:2px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+.dots i:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left}
+.dots .on i:after{transform:scaleX(1);transition:transform 6s linear}
+.hero h1,.hero p,.hero .acts{animation:up 1s .2s both}.hero p{animation-delay:.35s}.hero .acts{animation-delay:.5s}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+@media(prefers-reduced-motion:reduce){.sl,.sl.on{transform:none;transition:opacity .6s}.hero h1,.hero p,.hero .acts{animation:none}}
+@media(max-width:640px){.dots{right:24px;bottom:20px}.dots button{width:26px}}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:64px}
+.hero h1{font-size:clamp(30px,3.6vw,48px);max-width:720px}
+.hero p{max-width:520px;margin:14px 0 26px;font-size:18px;opacity:.92}
+.acts{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--ink);color:#fff;padding:17px 38px;font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:.2s;border:1px solid var(--ink)}
+.btn:hover{background:var(--green);border-color:var(--green)}
+.btn.white{background:#fff;color:var(--ink);border-color:#fff}.btn.white:hover{background:transparent;color:#fff}
+.btn.line{background:transparent;color:var(--ink)}.btn.line:hover{background:var(--ink);color:#fff}
+.btn.full{width:100%}
+.lnk{font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;display:inline-flex;gap:8px;align-items:center}
+.lnk:after{content:"\2192";font-size:16px;transition:.2s}.lnk:hover:after{transform:translateX(5px)}
+.feat{display:grid;grid-template-columns:minmax(260px,34%) 1fr;gap:70px;align-items:center;padding:70px 0}
+.feat h2{font-size:clamp(34px,3.4vw,46px);margin-bottom:26px}
+.feat p{max-width:330px;margin-bottom:40px;font-size:18px}
+.feat .acts{flex-direction:column;align-items:flex-start;gap:20px}
+.feat .acts .lnk{margin-left:24px}
+.feat .ph2{display:block;background:var(--panel);aspect-ratio:16/10;overflow:hidden}
+.feat .ph2 img{width:100%;height:100%;object-fit:contain;padding:7%;transition:transform .8s;mix-blend-mode:multiply}
+.feat .ph2.cover img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.feat .ph2:hover img{transform:scale(1.04)}
+.feat small{display:block;color:var(--soft);font-size:13px;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.feat ul{list-style:none;margin:0 0 34px;font-size:16px}
+.feat li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:16px}
+.feat li span{width:84px;color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:1px;padding-top:3px;flex:none}
+section.blk{padding:70px 0}
+.sh{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:34px;gap:16px}
+.sh h2{font-size:clamp(28px,2.8vw,38px)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:54px 28px}
+.pc{position:relative}
+.pc .im{display:block;aspect-ratio:4/3;background:var(--panel);overflow:hidden}
+.pc .im img{width:100%;height:100%;object-fit:contain;padding:9%;transition:transform .6s;mix-blend-mode:multiply}
+.pc:hover .im img{transform:scale(1.05)}
+.pc .tag{position:absolute;top:16px;left:18px;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--green2)}
+.heart{position:absolute;top:8px;right:8px;width:40px;height:40px;display:grid;place-items:center;opacity:0;transition:.2s}
+.pc:hover .heart,.heart.on{opacity:1}
+.heart svg{width:19px;height:19px;stroke:var(--ink);fill:none;stroke-width:1.5}
+.heart.on svg{fill:var(--ink)}
+.pc .meta{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:16px}
+.pc h3{font-size:19px}
+.pc small{color:var(--soft);font-size:14px}
+.pc .pr{white-space:nowrap;font-size:16px}
+.pc .pr i{font-style:normal;color:var(--soft);font-size:13px}
+.crumb{font-size:13px;color:var(--soft);padding:26px 0 0}
+.crumb a:hover{color:var(--ink)}
+.ph{padding:26px 0 44px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.ph h1{font-size:clamp(38px,4.6vw,60px)}
+.ph p{color:var(--soft);margin-top:6px}
+.bar{display:flex;gap:26px;align-items:center;flex-wrap:wrap;font-size:14px}
+.bar select{font:inherit;font-size:14px;padding:8px 2px;border:0;border-bottom:1px solid var(--ink);background:none;color:var(--ink);border-radius:0}
+.bar input[type=range]{accent-color:var(--ink);width:140px;vertical-align:middle}
+.field input,.field select,.field textarea{font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%;border-radius:0}
+.field input:focus,.field select:focus,.field textarea:focus{outline:0;border-color:var(--ink)}
+.pd{display:grid;grid-template-columns:1.35fr 1fr;gap:64px;padding:22px 0 90px;align-items:start}
+.gal .main{aspect-ratio:4/3;background:var(--panel);overflow:hidden}
+.gal .main img{width:100%;height:100%;object-fit:contain;padding:6%;mix-blend-mode:multiply}
+.thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:8px}
+.thumbs button{aspect-ratio:4/3;overflow:hidden;background:var(--panel);opacity:.55;border-bottom:2px solid transparent;transition:.2s}
+.thumbs button.on,.thumbs button:hover{opacity:1;border-color:var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:contain;padding:8%;mix-blend-mode:multiply}
+.info{position:sticky;top:104px}
+.info h1{font-size:clamp(34px,3.6vw,48px)}
+.info .sub{color:var(--soft);margin:6px 0 18px}
+.price{font-size:26px;font-weight:500;margin:6px 0 2px}
+.price small{font-size:13px;font-weight:400;color:var(--soft);margin-left:10px}
+.stock{color:var(--green2);font-size:14px;margin-bottom:20px}
+.og{border-top:1px solid var(--line);padding:16px 0}
+.og .lab{display:flex;justify-content:space-between;font-size:12px;text-transform:uppercase;letter-spacing:1px;margin-bottom:11px}
+.og .lab b{font-weight:600}.og .lab span{color:var(--soft);text-transform:none;letter-spacing:0;font-size:14px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{border:1px solid var(--line);padding:9px 16px;font-size:15px;transition:.15s}
+.pill:hover{border-color:var(--ink)}
+.pill small{color:var(--soft);margin-left:5px;font-size:12.5px}
+.pill.on{border-color:var(--ink);background:var(--ink);color:#fff}.pill.on small{color:#bbb}
+.sw{width:34px;height:34px;border-radius:50%;border:1px solid rgba(0,0,0,.12);outline:1px solid transparent;outline-offset:4px}
+.sw.on{outline-color:var(--ink)}
+.buy{display:flex;gap:10px;margin:20px 0 10px}
+.qty{display:flex;align-items:center;border:1px solid var(--line)}
+.qty button{width:40px;height:52px;font-size:18px}
+.qty span{min-width:26px;text-align:center;font-weight:500}
+.perks{list-style:none;font-size:14.5px;color:var(--soft);margin-top:18px}
+.perks li{padding:4px 0 4px 22px;position:relative}
+.perks li:before{content:"";position:absolute;left:2px;top:12px;width:10px;height:5px;border-left:1.5px solid var(--green2);border-bottom:1.5px solid var(--green2);transform:rotate(-45deg)}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:12px;letter-spacing:1px;text-transform:uppercase;list-style:none;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:18px;font-weight:400;line-height:1}
+details[open] summary:after{content:"\2212"}
+details p{color:var(--soft);margin-top:10px;font-size:16px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:.25s;z-index:40}
+.ov.on{opacity:1;pointer-events:auto}
+.drawer,.side{position:fixed;top:0;height:100%;width:min(440px,100%);background:#fff;z-index:50;transition:transform .35s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer{right:0;transform:translateX(102%)}.side{left:0;transform:translateX(-102%);padding:28px 44px 36px;overflow:auto}
+.drawer.on,.side.on{transform:none}
+.side .x{align-self:flex-start;font-size:14px;letter-spacing:.5px;display:flex;gap:12px;align-items:center;margin-bottom:38px}
+.side .x b{font-size:24px;font-weight:300;line-height:1}
+.side form{margin-bottom:30px}
+.side input{font:inherit;width:100%;border:0;border-bottom:1px solid var(--ink);padding:10px 0;background:none;border-radius:0}
+.side input:focus{outline:0}
+.side nav{display:flex;flex-direction:column}
+.side nav a{font-size:30px;font-weight:500;padding:7px 0;transition:.2s}
+.side nav a:hover,.side nav a.on{color:var(--green2);padding-left:8px}
+.side .sm{margin-top:34px;display:flex;flex-direction:column;gap:6px;font-size:15px;color:var(--soft)}
+.side .sm a:hover{color:var(--ink)}
+.side .ct{margin-top:auto;padding-top:34px;font-size:14px;color:var(--soft)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.dh h3{font-size:24px}
+.dh button{font-size:28px;font-weight:300;line-height:1}
+.db{flex:1;overflow:auto;padding:6px 28px}
+.df{padding:22px 28px;border-top:1px solid var(--line)}
+.ci{display:grid;grid-template-columns:104px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.ci img{aspect-ratio:4/3;object-fit:contain;background:#fff;border:1px solid var(--line);width:100%;padding:6px}
+.ci a{display:block;align-self:start}
+.ci h4{font-size:18px}
+.ci .o{font-size:13.5px;color:var(--soft);margin:3px 0 10px;line-height:1.4}
+.ci .row{display:flex;justify-content:space-between;align-items:center}
+.ci .qty button{width:28px;height:32px;font-size:15px}
+.ci .rm{font-size:13px;color:var(--soft);text-decoration:underline;margin-left:12px}
+.tot{display:flex;justify-content:space-between;padding:4px 0;font-size:16px}
+.tot.big{font-size:19px;font-weight:500;border-top:1px solid var(--line);margin-top:10px;padding-top:14px}
+.note{font-size:13.5px;color:var(--soft);margin:8px 0 16px}
+.empty{text-align:center;padding:70px 10px;color:var(--soft)}
+.empty h3{font-size:28px;color:var(--ink);margin-bottom:8px}
+.co{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;padding:0 0 90px;align-items:start}
+.box{border-top:1px solid var(--ink);padding:26px 0 18px;margin-bottom:10px}
+.box h3{font-size:24px;margin-bottom:18px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:1px;margin-bottom:6px;color:var(--soft)}
+.field.w{grid-column:1/-1}
+.radio{display:flex;gap:14px;align-items:flex-start;border:1px solid var(--line);padding:15px 16px;margin-bottom:8px;cursor:pointer}
+.radio:has(input:checked){border-color:var(--ink)}
+.radio input{accent-color:var(--ink);margin-top:6px}
+.radio b{display:block;font-weight:500}.radio span{font-size:14.5px;color:var(--soft)}
+.radio em{margin-left:auto;font-style:normal;font-weight:500;white-space:nowrap}
+.done{max-width:640px;margin:90px auto 110px;text-align:center}
+.done h1{font-size:52px;margin:14px 0}
+.done .num{display:inline-block;border:1px solid var(--ink);padding:8px 18px;letter-spacing:2px;margin:10px 0 22px;font-size:15px}
+.eyebrow{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--soft)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:13px 24px;opacity:0;transition:.3s;z-index:60;font-size:14px;pointer-events:none}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+footer{border-top:1px solid var(--line);padding:64px 0 28px;font-size:15px;color:var(--soft);margin-top:30px}
+.fgd{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:48px}
+footer h4{color:var(--ink);font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:14px;font-weight:600}
+footer a{display:block;padding:2px 0}footer a:hover{color:var(--ink)}
+footer .logo img{height:22px;margin-bottom:18px}
+.fb{border-top:1px solid var(--line);padding-top:20px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px}
+.fb b{color:var(--ink);font-weight:500}
+@media(max-width:980px){.wrap,.hd{padding-left:24px;padding-right:24px}.grid{grid-template-columns:repeat(2,1fr);gap:36px 16px}.feat,.pd,.co{grid-template-columns:1fr;gap:30px}.feat{padding:44px 0}.feat p{margin-bottom:26px}.info{position:static}.fgd{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.mn span{display:none}.hd{height:64px}body.home .hero{margin-top:-65px}.pc h3{font-size:16px}.pc .meta{flex-direction:column;gap:0}.pc .im img{padding:6%}.heart{opacity:1}.fg{grid-template-columns:1fr}.thumbs{grid-template-columns:repeat(5,1fr)}.side{padding:24px}.side nav a{font-size:25px}.hero .wrap{padding-bottom:44px}section.blk{padding:44px 0}}
+
+/* green pass */
+.btn{background:var(--green);border-color:var(--green)}.btn:hover{background:var(--green2);border-color:var(--green2)}
+.btn.white{background:#fff;color:var(--green);border-color:#fff}.btn.white:hover{background:transparent;color:#fff}
+.btn.line{color:var(--green);border-color:var(--green)}.btn.line:hover{background:var(--green);color:#fff}
+.pill.on{background:var(--green);border-color:var(--green)}.pill.on small{color:#C8C8CC}
+.eb{display:block;color:var(--green2);font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}
+.hero:before{background:linear-gradient(0deg,rgba(10,10,12,.72),rgba(10,10,12,.1) 55%,rgba(10,10,12,.3))}
+.strip{background:var(--green);color:#fff}
+.strip .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding-top:26px;padding-bottom:26px;font-size:15px}
+.strip b{display:block;font-weight:500}.strip span{color:#A6A6AA;font-size:14px}
+.cats{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.cat{display:block}
+.cat .im{display:block;aspect-ratio:1;background:var(--panel);overflow:hidden;margin-bottom:14px;border-bottom:2px solid transparent;transition:.25s}
+.cat:hover .im{border-color:var(--green2);background:#EBEBE9}
+.cat img{width:100%;height:100%;object-fit:contain;padding:12%;mix-blend-mode:multiply;transition:transform .6s}
+.cat:hover img{transform:scale(1.07)}
+.cat b{display:block;font-weight:500;font-size:19px}.cat:hover b{color:var(--green2)}
+.cat small{color:var(--soft);font-size:14px}
+.facts{display:flex;gap:44px;margin:-14px 0 36px}
+.facts b{display:block;font-size:40px;font-weight:500;color:var(--green2);line-height:1.1}
+.facts span{font-size:14px;color:var(--soft)}
+.feat p{margin-bottom:40px}
+.green{background:var(--green);color:#fff;margin-top:30px}
+.feat small.eb{color:var(--green2);font-size:12px;letter-spacing:2px}.green .feat small.eb{color:#A6A6AA}.green .feat li{border-color:rgba(255,255,255,.16)}.green .feat li span{color:#A6A6AA}
+footer{background:#0E0E10;color:#A6A6AA;border:0;margin-top:0}
+footer h4{color:#fff}footer a:hover{color:#fff}footer .logo img{filter:none}
+.fb{border-color:rgba(255,255,255,.14)}.fb b{color:#fff}
+.lnk{color:var(--green)}.hero .lnk{color:#fff}
+.pc:hover h3{color:var(--green2)}
+main{min-height:60vh}
+@media(max-width:980px){.cats{grid-template-columns:repeat(3,1fr);gap:24px 14px}.strip .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.cats{grid-template-columns:repeat(2,1fr)}}
+
+/* desktop: menu in the middle */
+.top{display:none}.srch{display:none}
+@media(min-width:1024px){
+ .mn{display:none}.srch{display:grid}
+ .hd{grid-template-columns:1fr auto 1fr}
+ .logo{justify-self:start}
+ .top{display:flex;gap:34px}
+ .top a{font-size:13px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;padding:8px 0;position:relative;white-space:nowrap}
+ .top a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s}
+ .top a:hover:after,.top a.on:after{transform:scaleX(1)}
+ .top a.on{color:var(--green2)}header.clear .top a.on{color:#fff}
+}
+@media(min-width:1024px) and (max-width:1180px){.top{gap:20px}.top a{font-size:12px;letter-spacing:.8px}}
+
+/* scrollbar: green on white */
+html{scrollbar-color:#161619 #fff;scrollbar-width:thin}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#fff}
+::-webkit-scrollbar-thumb{background:#161619;border:2px solid #fff;border-radius:0}
+::-webkit-scrollbar-thumb:hover{background:#3D3D42}
+
+.lg{font-size:12px;font-weight:600;letter-spacing:1.5px;padding:8px 10px;border:1px solid currentColor;line-height:1;align-self:center;margin-right:8px;opacity:.85;transition:.2s}
+.lg:hover{opacity:1;background:var(--green);border-color:var(--green);color:#fff}
+header.clear .lg:hover{background:#fff;border-color:#fff;color:var(--green)}
+.side .lg{color:var(--ink)}
+
+/* category tiles pop on hover */
+.cat{position:relative;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.cat .im{transition:box-shadow .35s,background .35s,border-color .35s}
+.cat b{transition:color .25s,transform .35s}.cat small{transition:transform .35s}
+@media(hover:hover){
+ .cat:hover{transform:translateY(-10px) scale(1.04);z-index:2}
+ .cat:hover .im{box-shadow:0 22px 40px -18px rgba(0,0,0,.45);background:#EBEBE9;border-color:var(--green2)}
+ .cat:hover img{transform:scale(1.14)}
+ .cat:hover b,.cat:hover small{transform:translateX(6px)}
+ .cats:hover .cat:not(:hover){opacity:.6}
+ .cats .cat{transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+}
+@media(prefers-reduced-motion:reduce){.cat:hover{transform:none}.cat:hover img{transform:none}}
+
+/* quick add to cart over product photos */
+.iw{position:relative;overflow:hidden}
+.qa{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--green);color:#fff;padding:15px 12px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;opacity:0;transform:translateY(16px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),background .2s}
+.qa svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.6;flex:none}
+.qa:hover{background:var(--green2)}
+.pc:hover .qa,.qa:focus-visible{opacity:1;transform:none}
+@media(hover:none){.qa{opacity:1;transform:none;left:auto;right:10px;bottom:10px;padding:0;width:42px;height:42px;border-radius:50%}.qa span{display:none}}
+
+/* colour preview tint */
+.gal.tinted .main img,.gal.tinted .thumbs img{filter:url(#tint)}
+.sw.as{background:conic-gradient(#EDE6D8 0 25%,#fff 0 50%,#EDE6D8 0 75%,#fff 0);background-size:12px 12px}
+.tn{font-size:13px;color:var(--soft);margin-top:10px}
+
+/* smooth scroll (Lenis) */
+html.lenis,html.lenis body{height:auto}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
+/* scroll reveal */
+.rv{opacity:0;transform:translate3d(0,34px,0);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)!important;will-change:opacity,transform}
+.rv.in{opacity:1;transform:none}
+.rv.rvi{opacity:1;transform:none;background:var(--panel)}
+.rv.rvi img{clip-path:inset(0 0 100% 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)!important}
+.rv.rvi.in img{clip-path:inset(0)}
+.feat .ph2.cover img{transition:none}
+.ph2.cover{overflow:hidden}.ph2.cover img{transform:scale(1.2);will-change:transform}
+.feat .ph2.cover:hover img{transform:scale(1.2)}
+.hero .wrap{will-change:transform,opacity}
+/* small touches */
+.btn{position:relative;overflow:hidden;z-index:0}
+.btn:before{content:"";position:absolute;inset:0;background:var(--green2);transform:translateY(101%);transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.btn:hover:before{transform:none}
+.btn.white:before,.btn.line:before{display:none}
+.sh h2,.ph h1{overflow:hidden}
+.badge{animation:pop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{from{transform:scale(0)}}
+.thumbs button img{transition:transform .4s}.thumbs button:hover img{transform:scale(1.08)}
+.gal .main img{animation:fadeimg .45s ease}
+@keyframes fadeimg{from{opacity:.25;transform:scale(.985)}}
+footer .rv{transition-duration:.8s!important}
+@media(prefers-reduced-motion:reduce){.rv,.rv.rvi,.rv.rvi img{opacity:1!important;transform:none!important;clip-path:none!important}.ph2.cover img{transform:none}.gal .main img,.badge{animation:none}}
+
+/* preloader */
+#pre{position:fixed;inset:0;z-index:100;background:#161619;display:grid;place-items:center;transition:transform .95s cubic-bezier(.76,0,.24,1)}
+#pre>div{display:flex;flex-direction:column;align-items:center;gap:26px;transition:opacity .4s,transform .6s}
+#pre img{height:30px;width:auto;animation:preIn .8s cubic-bezier(.2,.7,.2,1) both}
+#pre i{display:block;width:150px;height:1px;background:rgba(255,255,255,.2);position:relative;overflow:hidden}
+#pre i:after{content:"";position:absolute;inset:0;background:#fff;transform:scaleX(0);transform-origin:left;animation:preBar 1.25s cubic-bezier(.6,0,.2,1) .1s forwards}
+#pre.out{transform:translateY(-100%)}
+#pre.out>div{opacity:0;transform:translateY(-40px)}
+@keyframes preIn{from{opacity:0;transform:translateY(14px);letter-spacing:6px}}
+@keyframes preBar{to{transform:scaleX(1)}}
+body:not(.ready) .hero h1,body:not(.ready) .hero p,body:not(.ready) .hero .acts{animation:none;opacity:0}
+body.ready .hero h1,body.ready .hero p,body.ready .hero .acts{animation:up 1.1s .45s both}
+body.ready .hero p{animation-delay:.6s}body.ready .hero .acts{animation-delay:.75s}
+body:not(.ready) .sl.on{transform:scale(1.14)}
+@media(prefers-reduced-motion:reduce){#pre{transition:opacity .3s}#pre.out{transform:none;opacity:0;pointer-events:none}#pre img,#pre i:after{animation:none}#pre i:after{transform:none}body:not(.ready) .hero h1,body:not(.ready) .hero p,body:not(.ready) .hero .acts{opacity:1}}
+
+/* Interio: black and white */
+:root{--green:#161619;--green2:#77777A;--panel:#F4F4F2}
+.logo img{display:none}
+.logo svg{height:23px;width:auto;fill:currentColor;display:block;transition:fill .3s}
+footer .logo svg{height:26px;fill:#fff;margin-bottom:18px}
+#pre svg{height:34px;width:auto;fill:#fff;animation:preIn .8s cubic-bezier(.2,.7,.2,1) both}
+.btn:hover{background:#3D3D42;border-color:#3D3D42}.btn:before{background:#3D3D42}
+.btn.white{color:var(--ink)}.btn.white:hover{color:#fff}
+.stock{color:var(--soft)}.facts b{color:var(--ink)}
+.lnk{color:var(--ink)}.hero .lnk,.green .lnk{color:#fff}
+.pc .tag{color:#fff;background:var(--ink);padding:4px 9px;top:14px;left:14px;font-size:10.5px}
+.pc .im{aspect-ratio:16/10;background:#E9E9E6}
+.pc .im img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.pc small.br{display:block;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--soft);margin-bottom:3px}
+.heart{background:rgba(255,255,255,.9);border-radius:50%;top:10px;right:10px;width:36px;height:36px}
+.gal .main{aspect-ratio:16/10}
+.gal .main img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.ci img{object-fit:cover;padding:0;border:0;aspect-ratio:16/10}
+.cats{grid-template-columns:repeat(4,1fr);gap:34px 20px}
+.cat .im{aspect-ratio:4/3;background:#E9E9E6;border-bottom:0}
+.cat img{object-fit:cover;padding:0;mix-blend-mode:normal}
+.cat:hover .im{background:#E9E9E6}
+.cat:hover b{color:var(--ink)}
+.cat:hover img{transform:scale(1.08)}
+.info .sub a{border-bottom:1px solid currentColor;color:var(--ink)}
+.blogo{height:26px;width:auto;margin:0 0 14px;display:block}
+.ph p{max-width:620px}
+.cnt{color:var(--soft);font-size:14px;margin:-22px 0 22px}
+.bar{gap:20px}
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;padding-bottom:90px}
+.bt{border:1px solid var(--line);padding:28px 16px 22px;text-align:center;transition:.3s}
+.bt span{height:58px;display:grid;place-items:center;margin-bottom:14px}
+.bt img{max-height:42px;max-width:150px;width:auto}
+.bt b{display:block;font-weight:500;font-size:16px}.bt small{color:var(--soft);font-size:13px}
+.bt:hover{border-color:var(--ink);transform:translateY(-5px)}
+.blogos{display:grid;grid-template-columns:repeat(6,1fr);gap:6px 34px;align-items:center}
+.blogos a{height:92px;display:grid;place-items:center;opacity:.5;transition:.3s}
+.blogos a:hover{opacity:1;transform:scale(1.06)}
+.blogos img{max-height:40px;max-width:140px;width:auto}
+.side nav a{font-size:21px;padding:4px 0}
+.side .x{margin-bottom:24px}.side form{margin-bottom:20px}
+.facts{gap:36px}
+.green .feat li span{width:70px}
+@media(min-width:1024px){.top{gap:28px}.top button{font-size:13px;font-weight:500;letter-spacing:1.2px;text-transform:uppercase;padding:8px 0;opacity:.7}.top button:hover{opacity:1}}
+@media(min-width:1024px) and (max-width:1240px){.top{gap:16px}.top a,.top button{font-size:11.5px;letter-spacing:.6px}}
+@media(max-width:980px){.cats{grid-template-columns:repeat(2,1fr);gap:24px 14px}.bgrid{grid-template-columns:repeat(3,1fr)}.blogos{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:640px){.bgrid{grid-template-columns:repeat(2,1fr)}.blogos{grid-template-columns:repeat(3,1fr);gap:0 18px}.blogos a{height:70px}}
+
+/* ===== Interio look v2: editorial ===== */
+body{counter-reset:sec;font-size:16.5px}
+h1,h2,h3,h4{font-weight:400;letter-spacing:-.6px}
+.sh{align-items:flex-end;margin-bottom:40px}
+.sh h2{font-size:clamp(34px,4.2vw,58px);font-weight:300}
+section.blk{padding:96px 0;position:relative}
+section.blk .eb:before{counter-increment:sec;content:counter(sec,decimal-leading-zero) "  —  ";white-space:pre;color:var(--ink)}
+.eb{letter-spacing:2.5px;font-weight:500;margin-bottom:16px}
+/* header: logo centred, nav on its own line */
+header,header.clear{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+header.clear .logo svg{fill:currentColor}header.clear .badge{background:var(--ink);color:#fff}
+body.home .hero{margin-top:0}
+.logo svg{height:26px}
+@media(min-width:1024px){
+ .hd{grid-template-columns:1fr auto 1fr;grid-template-rows:74px auto;height:auto;row-gap:0}
+ .mn{display:flex;grid-column:1;grid-row:1}
+ .logo{grid-column:2;grid-row:1;justify-self:center}
+ .tools{grid-column:3;grid-row:1}
+ .top{grid-column:1/-1;grid-row:2;justify-content:center;gap:38px;border-top:1px solid var(--line);height:50px;align-items:center;overflow:hidden;transition:height .35s cubic-bezier(.2,.7,.2,1),opacity .25s,border-color .3s}
+ header.sm .top{height:0;opacity:0;border-color:transparent}
+ .top a,.top button{font-size:12px;letter-spacing:1.8px;font-weight:400}
+ .top a.on{color:var(--ink);font-weight:600}
+ .info,.co>div:last-child{top:150px!important}
+}
+/* hero: split */
+.hero2{display:grid;grid-template-columns:minmax(380px,42%) 1fr;min-height:calc(100vh - 160px);border-bottom:1px solid var(--line)}
+.h2t{padding:70px 64px 56px 44px;display:flex;flex-direction:column;justify-content:center;position:relative}
+.h2t h1{font-size:clamp(40px,4.9vw,76px);font-weight:300;line-height:1.02;letter-spacing:-1.8px;margin:6px 0 26px}
+.h2t p{font-size:19px;color:var(--soft);max-width:400px;margin-bottom:38px}
+.h2c{position:absolute;left:44px;bottom:36px;display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:2px;color:var(--soft)}
+.h2c b{color:var(--ink);font-weight:500;font-size:15px}.h2c i{display:block;width:54px;height:1px;background:var(--ink)}
+.h2m{position:relative;overflow:hidden;background:#ddd;min-height:480px}
+.h2m .sl{opacity:1;clip-path:inset(100% 0 0 0);transform:scale(1.12);transition:none;z-index:0}
+.h2m .sl.was{clip-path:inset(0);z-index:1;transform:scale(1)}
+.h2m .sl.on{clip-path:inset(0);z-index:2;transform:scale(1);transition:clip-path 1.25s cubic-bezier(.76,0,.24,1),transform 7s linear}
+body:not(.ready) .h2m .sl.on{transform:scale(1.12)}
+.h2m .dots{right:28px;bottom:26px;z-index:3}
+body:not(.ready) .h2t>*{opacity:0}
+body.ready .h2t>*{animation:up 1s both}
+body.ready .h2t>*:nth-child(1){animation-delay:.35s}body.ready .h2t>*:nth-child(2){animation-delay:.45s}body.ready .h2t>*:nth-child(3){animation-delay:.6s}body.ready .h2t>*:nth-child(4){animation-delay:.72s}body.ready .h2t>*:nth-child(5){animation-delay:.9s}
+/* categories: side scroller */
+.arr{display:flex;gap:8px}
+.arr button{width:52px;height:52px;border:1px solid var(--ink);font-size:18px;transition:.25s}
+.arr button:hover{background:var(--ink);color:#fff}
+.hs{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x proximity;padding:0 44px 6px;scrollbar-width:none;scroll-padding-left:44px}
+.hs::-webkit-scrollbar{display:none}
+.hc{flex:0 0 clamp(230px,23vw,340px);aspect-ratio:3/4;position:relative;overflow:hidden;color:#fff;scroll-snap-align:start;background:#222}
+.hc img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .5s;opacity:.92}
+.hc:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.72),rgba(0,0,0,0) 52%,rgba(0,0,0,.28))}
+.hc i{position:absolute;top:18px;left:20px;z-index:1;font-style:normal;font-size:12px;letter-spacing:2px}
+.hc span{position:absolute;left:20px;right:20px;bottom:20px;z-index:1;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.hc b{display:block;font-weight:400;font-size:25px;line-height:1.1;letter-spacing:-.3px}
+.hc small{font-size:13px;opacity:0;display:block;margin-top:6px;transition:opacity .35s}
+.hc span:after{content:"";display:block;height:1px;background:#fff;margin-top:12px;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.hc:hover img{transform:scale(1.09);opacity:1}
+.hc:hover span{transform:translateY(-6px)}.hc:hover small{opacity:.85}.hc:hover span:after{transform:scaleX(1)}
+/* popular: one large, four small */
+.pop{display:grid;grid-template-columns:repeat(4,1fr);gap:46px 22px}
+.pop .pc:first-child{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
+.pop .pc:first-child .iw{flex:1;min-height:320px}
+.pop .pc:first-child .im{height:100%;aspect-ratio:auto}
+.pop .pc:first-child h3{font-size:28px}
+/* cards */
+.grid{gap:60px 24px}
+.pc h3{font-size:21px;font-weight:400}
+.pc .im:after{content:"";position:absolute;inset:0;background:#000;opacity:0;transition:opacity .4s;pointer-events:none}
+.pc .im{position:relative}
+.pc:hover .im:after{opacity:.14}
+.pc:hover h3{color:var(--ink)}
+.pc .im img{transition:transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .im img{transform:scale(1.06)}
+.pc .tag{background:#fff;color:var(--ink)}
+.qa{left:auto;right:14px;bottom:14px;width:50px;height:50px;padding:0;border-radius:50%;background:#fff;color:var(--ink);transform:translateY(10px) scale(.85)}
+.qa span{display:none}.qa svg{width:19px;height:19px}
+.qa:hover{background:var(--ink);color:#fff}
+.heart{top:14px;right:14px}
+/* buttons */
+.btn{padding:18px 30px;letter-spacing:1.6px;font-weight:500}
+.btn:not(.full):after{content:"\2192";margin-left:14px;font-size:15px;transition:transform .3s}
+.btn:not(.full):hover:after{transform:translateX(5px)}
+.lnk{border-bottom:1px solid currentColor;padding-bottom:4px;letter-spacing:1.6px;font-weight:500}
+.lnk:after{display:none}
+/* brand marquee */
+.mqs{padding-bottom:70px!important}
+.mq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:26px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.mq>div{display:flex;align-items:center;gap:84px;width:max-content;animation:mq 90s linear infinite}
+.mq:hover>div{animation-play-state:paused}
+.mq a{flex:none;height:64px;display:grid;place-items:center;opacity:.55;transition:opacity .3s}
+.mq a:hover{opacity:1}
+.mq img{max-height:38px;max-width:150px;width:auto}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* about statement */
+.stmt{background:var(--panel)}
+.stmt .big{font-size:clamp(26px,3.3vw,48px);font-weight:300;line-height:1.22;letter-spacing:-.8px;max-width:1080px;margin:8px 0 56px}
+.stmt .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;border-top:1px solid var(--ink)}
+.stmt .facts div{padding:26px 0 0}
+.stmt .facts b{font-size:clamp(48px,6vw,88px);font-weight:300;letter-spacing:-2px;color:var(--ink)}
+.stmt .facts span{font-size:13px;letter-spacing:1.5px;text-transform:uppercase}
+/* showrooms */
+.dark{background:var(--ink);color:#fff}
+.dark .eb{color:#A6A6AA}.dark .eb:before{color:#fff!important}.dark .lnk{color:#fff}
+.srow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.22)}
+.srow>div{padding:34px 30px 6px 0;border-right:1px solid rgba(255,255,255,.14);padding-left:30px}
+.srow>div:first-child{padding-left:0}.srow>div:last-child{border-right:0}
+.srow b{display:block;font-weight:300;font-size:36px;letter-spacing:-.6px;margin-bottom:16px}
+.srow p{color:#C8C8CC;font-size:16px;line-height:1.7}
+/* footer: light, big wordmark */
+footer{background:#fff;color:var(--soft);border-top:1px solid var(--line);margin-top:0;padding-top:70px}
+footer h4{color:var(--ink)}footer a:hover{color:var(--ink)}
+footer .logo svg{fill:var(--ink);height:24px;width:103px}
+footer .logo{justify-self:start;margin-left:0}
+.fb{border-color:var(--line)}.fb b{color:var(--ink)}
+.fbig{padding:10px 0 34px}
+.fbig svg{width:100%;height:auto;display:block;fill:var(--ink)}
+/* listing + product */
+.ph{padding:40px 0 50px;border-bottom:1px solid var(--line);margin-bottom:34px;align-items:flex-end}
+.ph h1{font-size:clamp(44px,6vw,92px);font-weight:300;letter-spacing:-2px;line-height:1}
+.ph p{margin-top:16px;font-size:17px}
+.cnt{margin:0 0 26px;letter-spacing:1.5px;text-transform:uppercase;font-size:12px}
+.info h1{font-size:clamp(40px,4.4vw,64px);font-weight:300;letter-spacing:-1.4px}
+.price{font-weight:400}
+.pill{padding:10px 18px}
+.bt{border:0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:38px 16px 30px}
+.bgrid{gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line);margin-bottom:90px;padding-bottom:0}
+.bt:hover{transform:none;background:var(--panel);border-color:var(--line)}
+.bt img{transition:transform .4s}.bt:hover img{transform:scale(1.1)}
+/* preloader: white with counter */
+#pre{background:#fff;color:var(--ink)}
+#pre svg{fill:var(--ink);height:38px}
+#pre i{background:rgba(0,0,0,.14)}#pre i:after{background:var(--ink)}
+#pre.out{transform:none;clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.76,0,.24,1)}
+#pre{clip-path:inset(0)}
+/* scrollbar */
+html{scrollbar-color:#161619 #fff}
+@media(max-width:1023px){
+ .hero2{grid-template-columns:1fr;min-height:0}.h2m{order:-1;height:56vh;min-height:320px}.h2t{padding:40px 24px 80px}.h2c{left:24px;bottom:28px}
+ .hs{padding:0 24px 6px;scroll-padding-left:24px}.hc{flex-basis:62vw}
+ .pop{grid-template-columns:repeat(2,1fr);gap:30px 14px}.pop .pc:first-child{grid-column:span 2;grid-row:auto}.pop .pc:first-child .im{aspect-ratio:16/10;height:auto}.pop .pc:first-child .iw{min-height:0}
+ .srow{grid-template-columns:1fr}.srow>div{border-right:0;border-bottom:1px solid rgba(255,255,255,.14);padding:26px 0 20px!important}
+ section.blk{padding:60px 0}.arr{display:none}.qa{transform:none;opacity:1;width:42px;height:42px}
+}
+@media(max-width:640px){header .tools .lg{display:none}.logo svg{height:21px}}
+@media(prefers-reduced-motion:reduce){.mq>div{animation:none}.h2m .sl{transition:none!important}body:not(.ready) .h2t>*{opacity:1}}
+
+/* ===== v3: warmth, round edges, photo moments, more life ===== */
+:root{--bg:#FBF9F5;--panel:#F2ECE3;--line:#E6DFD4;--soft:#7C756C;--green2:#7C756C;--ink:#1C1A17;--green:#1C1A17;--warm:#B5977A;--r:18px}
+body{background:var(--bg)}
+header,header.clear,.drawer,.side,footer{background:var(--bg)}
+#pre{background:var(--panel)}
+#pre>div{gap:30px}
+#pre svg{height:40px;fill:var(--ink)}
+#pre i{width:170px;height:3px;border-radius:999px;background:rgba(28,26,23,.1)}
+#pre i:after{background:var(--warm);border-radius:999px}
+#pre.out{clip-path:inset(0 0 100% 0 round 0 0 40px 40px);transition:clip-path 1.05s cubic-bezier(.76,0,.24,1)}
+#pre.out>div{opacity:0;transform:translateY(-30px) scale(.96)}
+html{scrollbar-color:#1C1A17 #FBF9F5}::-webkit-scrollbar-track{background:#FBF9F5}::-webkit-scrollbar-thumb{background:#1C1A17;border-color:#FBF9F5;border-radius:8px}
+.demo{background:var(--panel)}
+section.blk .eb:before,.eb:before{color:var(--warm)!important}
+.h2c i{background:var(--warm)}
+.lnk{border-color:var(--warm)}
+.top a:after{background:var(--warm)}
+.badge{background:var(--warm);color:#fff}header.clear .badge{background:var(--warm);color:#fff}
+/* round edges */
+.btn{border-radius:999px}.lg{border-radius:999px;padding:8px 13px}
+.pill{border-radius:999px}.qty{border-radius:999px;overflow:hidden;background:#fff}
+.field input,.field select,.field textarea{border-radius:12px}.radio{border-radius:14px;background:#fff}
+.bar select{border:1px solid var(--line);border-radius:999px;padding:10px 16px;background:#fff}
+.iw,.pc .im{border-radius:var(--r)}.pc .im{background:#E9E2D8}
+.pc .tag{border-radius:999px;padding:5px 11px}
+.hc{border-radius:22px}
+.gal .main{border-radius:24px;cursor:zoom-in}
+.gal .main img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.gal .main.zoom img{transform:scale(1.7)}
+.ci img{border-radius:10px}
+.drawer{border-radius:26px 0 0 26px;overflow:hidden}.side{border-radius:0 26px 26px 0}
+.arr button{border-radius:50%}
+.toast{border-radius:999px}
+.done .num{border-radius:999px}
+.box{border-top-color:var(--line)}
+.hero2{padding:16px;border-bottom:0;min-height:calc(100vh - 176px)}
+.h2m{border-radius:28px}
+.h2t{padding-left:28px}.h2c{left:44px}
+.stmt,.dark{margin:0 16px;border-radius:32px}
+.stmt{background:var(--panel)}.dark{background:var(--ink);margin-top:16px}
+.stmt .facts{border-top-color:var(--warm)}
+.bgrid{gap:14px;border:0}.bt{border:1px solid var(--line);border-radius:20px;background:#fff}.bt:hover{background:var(--panel);transform:translateY(-4px)}
+.mq{border-color:var(--line)}
+.spec,.tiles>div,.cta{border-radius:24px}
+/* big photo moments */
+.band{position:relative;margin:0 16px;border-radius:32px;overflow:hidden;min-height:78vh;display:flex;align-items:flex-end;color:#fff}
+.bimg{position:absolute;inset:0;display:block;overflow:hidden}
+.bimg img{width:100%;height:100%;object-fit:cover;transform:scale(1.2);will-change:transform}
+.band:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,12,9,.72),rgba(15,12,9,0) 60%);pointer-events:none}
+.btxt{position:relative;z-index:1;padding:56px;max-width:640px;pointer-events:none}
+.btxt .btn{pointer-events:auto}
+.btxt .eb{color:#E8DCCD}.btxt .eb:before{display:none}
+.btxt h2{font-size:clamp(40px,5.4vw,84px);font-weight:300;letter-spacing:-1.6px;line-height:1;margin-bottom:18px}
+.btxt p{font-size:18px;opacity:.9;margin-bottom:30px;max-width:470px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 16px 16px}
+.duo .band{margin:0;min-height:68vh}
+.duo .btxt{padding:40px}.duo .btxt h2{font-size:clamp(32px,3.6vw,56px)}
+/* moving words */
+.tm{overflow:hidden;padding:34px 0 10px;white-space:nowrap}
+.tm>div{display:inline-flex;animation:mq 110s linear infinite}
+.tm span{font-size:clamp(46px,7vw,112px);font-weight:300;letter-spacing:-2px;line-height:1.1;color:transparent;padding-right:.5em;display:inline-flex;align-items:center;gap:.5em}
+.tm span{-webkit-text-stroke:1px #BDB2A4}
+.tm span:after{content:"";width:.16em;height:.16em;border-radius:50%;background:var(--warm)}
+.tm span:nth-child(3n+1){color:var(--ink);-webkit-text-stroke:0}
+/* word by word headings */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.w>span{display:inline-block;transform:translateY(108%);transition:transform 1s cubic-bezier(.2,.75,.2,1)}
+.ws.in .w>span{transform:none}
+/* product page fill */
+.spec{background:var(--panel);padding:30px 32px;margin-top:16px}
+.spec h3{font-size:22px;margin-bottom:16px}
+.spec dl{display:grid;grid-template-columns:1fr 1fr;column-gap:36px}
+.spec dl div{display:flex;justify-content:space-between;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.spec dt{color:var(--soft)}.spec dd{text-align:right;font-weight:500}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.tiles>div{border:1px solid var(--line);padding:24px 22px;background:#fff;transition:transform .35s,border-color .35s}
+.tiles>div:hover{transform:translateY(-5px);border-color:var(--warm)}
+.tiles i{font-style:normal;font-size:12px;letter-spacing:2px;color:var(--warm)}
+.tiles b{display:block;font-weight:500;font-size:17px;margin:10px 0 6px}
+.tiles p{font-size:14.5px;color:var(--soft);line-height:1.5}
+.pd{padding-bottom:70px}
+/* footer CTA */
+.cta{background:var(--ink);color:#fff;padding:46px 50px;display:flex;justify-content:space-between;align-items:center;gap:30px;margin-bottom:70px}
+.cta h3{font-size:clamp(28px,3.2vw,46px);font-weight:300;letter-spacing:-.8px;color:#fff;margin-bottom:8px}
+.cta p{color:#CFC8BE;max-width:520px}
+/* progress, to top */
+#prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--warm);transform:scaleX(0);transform-origin:left;z-index:95;pointer-events:none}
+#totop{position:fixed;right:22px;bottom:22px;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font-size:18px;z-index:28;opacity:0;transform:translateY(16px);pointer-events:none;transition:.35s}
+#totop.on{opacity:1;transform:none;pointer-events:auto}
+#totop:hover{background:var(--warm)}
+.hc,.pc .im,.bimg{cursor:pointer}
+/* livelier hovers */
+.hc{transition:transform .5s cubic-bezier(.2,.7,.2,1),border-radius .5s}
+.hc:hover{transform:translateY(-8px)}
+.pc .meta{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.pc:hover .meta{transform:translateX(6px)}
+.srow>div{transition:background .35s}.srow b{transition:color .3s}
+.srow>div:hover b{color:var(--warm)}
+.mq a{transition:opacity .3s,transform .3s}.mq a:hover{transform:scale(1.12)}
+.arr button:hover{background:var(--ink);border-color:var(--ink)}
+@media(max-width:1023px){
+ .hero2{padding:10px}.h2m{border-radius:20px}.h2t{padding:36px 14px 80px}.h2c{left:24px}
+ .band{min-height:62vh;margin:0 10px;border-radius:22px}.btxt{padding:28px 24px}
+ .duo{grid-template-columns:1fr;margin:0 10px 10px;gap:10px}.duo .band{min-height:56vh}
+ .stmt,.dark{margin:0 10px;border-radius:22px}.dark{margin-top:10px}
+ .spec dl{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}
+ .cta{flex-direction:column;align-items:flex-start;padding:32px 26px;margin-bottom:46px}
+ .drawer,.side{border-radius:0}
+}
+@media(prefers-reduced-motion:reduce){.tm>div{animation:none}.w>span{transform:none!important}.bimg img{transform:none}}
+</style>
+</head>
+<body>
+<div id="pre" aria-hidden="true"><div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107 25" role="img" aria-label="Interio"><path d="M27.654,7.012h14.784v2.576h-5.446c-0.181,0-0.329,0.146-0.329,0.327v12.44h-3.234V9.915c0-0.181-0.148-0.327-0.329-0.327h-5.445V7.012z M20.793,16.737l-8.578-9.912C11.623,6.14,10.76,5.746,9.851,5.746H8.805v0.39v16.22h3.21v-10.53c0-0.197,0.245-0.289,0.374-0.14l8.741,10.102c0.313,0.36,0.766,0.568,1.243,0.568h1.911h1.371l-1.371-1.584L20.793,16.737z M3.515,7.012H1.332v15.344h3.236V8.063C4.567,7.481,4.096,7.012,3.515,7.012z M80.209,8.063v14.293h3.234V7.012h-2.182C80.68,7.012,80.209,7.481,80.209,8.063z M24.75,17.369V3.462c0-0.581-0.471-1.051-1.053-1.051H21.54V8.51c0,3.189,0.966,6.309,2.777,8.993C24.447,17.695,24.75,17.602,24.75,17.369z M48.578,19.476v-3.341c0-0.182,0.146-0.327,0.328-0.327h8.083v-2.506h-8.083c-0.182,0-0.328-0.146-0.328-0.328V9.893c0-0.182,0.146-0.327,0.328-0.327h9.155V7.012H45.341v15.344h13.067v-2.554h-9.502C48.724,19.802,48.578,19.655,48.578,19.476z M105.668,14.696c0,1.506-0.406,2.857-1.219,4.056c-0.814,1.2-1.934,2.138-3.361,2.818c-1.426,0.679-3.027,1.019-4.803,1.019s-3.375-0.34-4.803-1.019c-1.428-0.681-2.547-1.622-3.361-2.829c-0.811-1.206-1.219-2.556-1.219-4.045c0-1.491,0.408-2.84,1.219-4.046c0.814-1.205,1.934-2.148,3.361-2.827c1.428-0.681,3.027-1.02,4.803-1.02s3.377,0.339,4.803,1.02c1.428,0.679,2.547,1.618,3.361,2.817C105.262,11.839,105.668,13.19,105.668,14.696z M102.408,14.696c0-1.023-0.268-1.947-0.797-2.773c-0.531-0.826-1.262-1.469-2.189-1.93c-0.93-0.46-1.975-0.689-3.137-0.689c-1.16,0-2.207,0.229-3.137,0.689c-0.928,0.461-1.658,1.104-2.189,1.93s-0.795,1.75-0.795,2.773s0.264,1.948,0.795,2.773c0.531,0.826,1.262,1.469,2.189,1.93c0.93,0.459,1.977,0.69,3.137,0.69c1.162,0,2.207-0.231,3.137-0.69c0.928-0.461,1.658-1.104,2.189-1.93C102.141,16.645,102.408,15.72,102.408,14.696z M73.104,18.305l3.795,4.051h-3.484l-3.281-3.376c-0.166-0.227-0.434-0.358-0.713-0.354c-0.072,0.001-0.152,0.001-0.236,0.001H65.58c-0.182,0-0.328,0.147-0.328,0.329v3.399h-3.236V7.012h7.168c1.51,0,2.826,0.234,3.945,0.703c1.121,0.467,1.979,1.139,2.576,2.014c0.598,0.874,0.895,1.913,0.895,3.115c0,1.232-0.32,2.294-0.959,3.185c-0.578,0.808-1.387,1.43-2.426,1.863C73.055,17.959,73,18.163,73.104,18.305z M73.34,12.844c0-1.046-0.365-1.851-1.096-2.413c-0.729-0.563-1.799-0.843-3.211-0.843H65.58c-0.182,0-0.328,0.146-0.328,0.327v5.878c0,0.182,0.146,0.328,0.328,0.328h3.453c1.412,0,2.482-0.285,3.211-0.854C72.975,14.697,73.34,13.889,73.34,12.844z"/></svg><i></i></div></div>
+<div class="demo">Store concept for Interio by Oaklines. Prices and options are samples. This is not the official Interio store and no real orders are taken.</div>
+<header id="hd"><div class="hd">
+  <button class="mn" data-act="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg><span>Menu</span></button>
+  <a class="logo" href="#/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107 25" role="img" aria-label="Interio"><path d="M27.654,7.012h14.784v2.576h-5.446c-0.181,0-0.329,0.146-0.329,0.327v12.44h-3.234V9.915c0-0.181-0.148-0.327-0.329-0.327h-5.445V7.012z M20.793,16.737l-8.578-9.912C11.623,6.14,10.76,5.746,9.851,5.746H8.805v0.39v16.22h3.21v-10.53c0-0.197,0.245-0.289,0.374-0.14l8.741,10.102c0.313,0.36,0.766,0.568,1.243,0.568h1.911h1.371l-1.371-1.584L20.793,16.737z M3.515,7.012H1.332v15.344h3.236V8.063C4.567,7.481,4.096,7.012,3.515,7.012z M80.209,8.063v14.293h3.234V7.012h-2.182C80.68,7.012,80.209,7.481,80.209,8.063z M24.75,17.369V3.462c0-0.581-0.471-1.051-1.053-1.051H21.54V8.51c0,3.189,0.966,6.309,2.777,8.993C24.447,17.695,24.75,17.602,24.75,17.369z M48.578,19.476v-3.341c0-0.182,0.146-0.327,0.328-0.327h8.083v-2.506h-8.083c-0.182,0-0.328-0.146-0.328-0.328V9.893c0-0.182,0.146-0.327,0.328-0.327h9.155V7.012H45.341v15.344h13.067v-2.554h-9.502C48.724,19.802,48.578,19.655,48.578,19.476z M105.668,14.696c0,1.506-0.406,2.857-1.219,4.056c-0.814,1.2-1.934,2.138-3.361,2.818c-1.426,0.679-3.027,1.019-4.803,1.019s-3.375-0.34-4.803-1.019c-1.428-0.681-2.547-1.622-3.361-2.829c-0.811-1.206-1.219-2.556-1.219-4.045c0-1.491,0.408-2.84,1.219-4.046c0.814-1.205,1.934-2.148,3.361-2.827c1.428-0.681,3.027-1.02,4.803-1.02s3.377,0.339,4.803,1.02c1.428,0.679,2.547,1.618,3.361,2.817C105.262,11.839,105.668,13.19,105.668,14.696z M102.408,14.696c0-1.023-0.268-1.947-0.797-2.773c-0.531-0.826-1.262-1.469-2.189-1.93c-0.93-0.46-1.975-0.689-3.137-0.689c-1.16,0-2.207,0.229-3.137,0.689c-0.928,0.461-1.658,1.104-2.189,1.93s-0.795,1.75-0.795,2.773s0.264,1.948,0.795,2.773c0.531,0.826,1.262,1.469,2.189,1.93c0.93,0.459,1.977,0.69,3.137,0.69c1.162,0,2.207-0.231,3.137-0.69c0.928-0.461,1.658-1.104,2.189-1.93C102.141,16.645,102.408,15.72,102.408,14.696z M73.104,18.305l3.795,4.051h-3.484l-3.281-3.376c-0.166-0.227-0.434-0.358-0.713-0.354c-0.072,0.001-0.152,0.001-0.236,0.001H65.58c-0.182,0-0.328,0.147-0.328,0.329v3.399h-3.236V7.012h7.168c1.51,0,2.826,0.234,3.945,0.703c1.121,0.467,1.979,1.139,2.576,2.014c0.598,0.874,0.895,1.913,0.895,3.115c0,1.232-0.32,2.294-0.959,3.185c-0.578,0.808-1.387,1.43-2.426,1.863C73.055,17.959,73,18.163,73.104,18.305z M73.34,12.844c0-1.046-0.365-1.851-1.096-2.413c-0.729-0.563-1.799-0.843-3.211-0.843H65.58c-0.182,0-0.328,0.146-0.328,0.327v5.878c0,0.182,0.146,0.328,0.328,0.328h3.453c1.412,0,2.482-0.285,3.211-0.854C72.975,14.697,73.34,13.889,73.34,12.844z"/></svg></a>
+  <nav class="top" id="topnav"></nav>
+  <div class="tools">
+    <button class="lg" data-act="lang" translate="no" aria-label="Language">EN</button>
+    <button class="ic srch" data-act="menu" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+    <a class="ic" href="#/wishlist" aria-label="Wishlist"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><span class="badge" id="wb"></span></a>
+    <button class="ic" data-act="open" aria-label="Cart"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="badge" id="cb"></span></button>
+  </div>
+</div></header>
+<main id="app"></main>
+<footer><div class="wrap">
+  <div class="cta"><div><h3>Need help choosing?</h3><p>Our team will help you plan your room, in the showroom or online.</p></div><a class="btn white" href="mailto:interio@interio.lt">Contact us</a></div>
+  <div class="fgd">
+    <div><a class="logo" href="#/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107 25" role="img" aria-label="Interio"><path d="M27.654,7.012h14.784v2.576h-5.446c-0.181,0-0.329,0.146-0.329,0.327v12.44h-3.234V9.915c0-0.181-0.148-0.327-0.329-0.327h-5.445V7.012z M20.793,16.737l-8.578-9.912C11.623,6.14,10.76,5.746,9.851,5.746H8.805v0.39v16.22h3.21v-10.53c0-0.197,0.245-0.289,0.374-0.14l8.741,10.102c0.313,0.36,0.766,0.568,1.243,0.568h1.911h1.371l-1.371-1.584L20.793,16.737z M3.515,7.012H1.332v15.344h3.236V8.063C4.567,7.481,4.096,7.012,3.515,7.012z M80.209,8.063v14.293h3.234V7.012h-2.182C80.68,7.012,80.209,7.481,80.209,8.063z M24.75,17.369V3.462c0-0.581-0.471-1.051-1.053-1.051H21.54V8.51c0,3.189,0.966,6.309,2.777,8.993C24.447,17.695,24.75,17.602,24.75,17.369z M48.578,19.476v-3.341c0-0.182,0.146-0.327,0.328-0.327h8.083v-2.506h-8.083c-0.182,0-0.328-0.146-0.328-0.328V9.893c0-0.182,0.146-0.327,0.328-0.327h9.155V7.012H45.341v15.344h13.067v-2.554h-9.502C48.724,19.802,48.578,19.655,48.578,19.476z M105.668,14.696c0,1.506-0.406,2.857-1.219,4.056c-0.814,1.2-1.934,2.138-3.361,2.818c-1.426,0.679-3.027,1.019-4.803,1.019s-3.375-0.34-4.803-1.019c-1.428-0.681-2.547-1.622-3.361-2.829c-0.811-1.206-1.219-2.556-1.219-4.045c0-1.491,0.408-2.84,1.219-4.046c0.814-1.205,1.934-2.148,3.361-2.827c1.428-0.681,3.027-1.02,4.803-1.02s3.377,0.339,4.803,1.02c1.428,0.679,2.547,1.618,3.361,2.817C105.262,11.839,105.668,13.19,105.668,14.696z M102.408,14.696c0-1.023-0.268-1.947-0.797-2.773c-0.531-0.826-1.262-1.469-2.189-1.93c-0.93-0.46-1.975-0.689-3.137-0.689c-1.16,0-2.207,0.229-3.137,0.689c-0.928,0.461-1.658,1.104-2.189,1.93s-0.795,1.75-0.795,2.773s0.264,1.948,0.795,2.773c0.531,0.826,1.262,1.469,2.189,1.93c0.93,0.459,1.977,0.69,3.137,0.69c1.162,0,2.207-0.231,3.137-0.69c0.928-0.461,1.658-1.104,2.189-1.93C102.141,16.645,102.408,15.72,102.408,14.696z M73.104,18.305l3.795,4.051h-3.484l-3.281-3.376c-0.166-0.227-0.434-0.358-0.713-0.354c-0.072,0.001-0.152,0.001-0.236,0.001H65.58c-0.182,0-0.328,0.147-0.328,0.329v3.399h-3.236V7.012h7.168c1.51,0,2.826,0.234,3.945,0.703c1.121,0.467,1.979,1.139,2.576,2.014c0.598,0.874,0.895,1.913,0.895,3.115c0,1.232-0.32,2.294-0.959,3.185c-0.578,0.808-1.387,1.43-2.426,1.863C73.055,17.959,73,18.163,73.104,18.305z M73.34,12.844c0-1.046-0.365-1.851-1.096-2.413c-0.729-0.563-1.799-0.843-3.211-0.843H65.58c-0.182,0-0.328,0.146-0.328,0.327v5.878c0,0.182,0.146,0.328,0.328,0.328h3.453c1.412,0,2.482-0.285,3.211-0.854C72.975,14.697,73.34,13.889,73.34,12.844z"/></svg></a><p>Italian design furniture.</p></div>
+    <div><h4>Collection</h4><div id="fnav"></div></div>
+    <div><h4>Help</h4><a href="#/brands">Brands</a><a href="#/">Delivery and payment</a><a href="#/">Warranty and returns</a><a href="#/">Furniture care</a></div>
+    <div><h4>Showrooms</h4><p translate="no">K. Kalinausko g. 20, Vilnius<br>P. Lukšio g. 32, Vilnius<br>Savanorių pr. 267, Kaunas<br>+370 659 85356<br>interio@interio.lt</p></div>
+  </div>
+  <div class="fbig" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 107 25" role="img" aria-label="Interio"><path d="M27.654,7.012h14.784v2.576h-5.446c-0.181,0-0.329,0.146-0.329,0.327v12.44h-3.234V9.915c0-0.181-0.148-0.327-0.329-0.327h-5.445V7.012z M20.793,16.737l-8.578-9.912C11.623,6.14,10.76,5.746,9.851,5.746H8.805v0.39v16.22h3.21v-10.53c0-0.197,0.245-0.289,0.374-0.14l8.741,10.102c0.313,0.36,0.766,0.568,1.243,0.568h1.911h1.371l-1.371-1.584L20.793,16.737z M3.515,7.012H1.332v15.344h3.236V8.063C4.567,7.481,4.096,7.012,3.515,7.012z M80.209,8.063v14.293h3.234V7.012h-2.182C80.68,7.012,80.209,7.481,80.209,8.063z M24.75,17.369V3.462c0-0.581-0.471-1.051-1.053-1.051H21.54V8.51c0,3.189,0.966,6.309,2.777,8.993C24.447,17.695,24.75,17.602,24.75,17.369z M48.578,19.476v-3.341c0-0.182,0.146-0.327,0.328-0.327h8.083v-2.506h-8.083c-0.182,0-0.328-0.146-0.328-0.328V9.893c0-0.182,0.146-0.327,0.328-0.327h9.155V7.012H45.341v15.344h13.067v-2.554h-9.502C48.724,19.802,48.578,19.655,48.578,19.476z M105.668,14.696c0,1.506-0.406,2.857-1.219,4.056c-0.814,1.2-1.934,2.138-3.361,2.818c-1.426,0.679-3.027,1.019-4.803,1.019s-3.375-0.34-4.803-1.019c-1.428-0.681-2.547-1.622-3.361-2.829c-0.811-1.206-1.219-2.556-1.219-4.045c0-1.491,0.408-2.84,1.219-4.046c0.814-1.205,1.934-2.148,3.361-2.827c1.428-0.681,3.027-1.02,4.803-1.02s3.377,0.339,4.803,1.02c1.428,0.679,2.547,1.618,3.361,2.817C105.262,11.839,105.668,13.19,105.668,14.696z M102.408,14.696c0-1.023-0.268-1.947-0.797-2.773c-0.531-0.826-1.262-1.469-2.189-1.93c-0.93-0.46-1.975-0.689-3.137-0.689c-1.16,0-2.207,0.229-3.137,0.689c-0.928,0.461-1.658,1.104-2.189,1.93s-0.795,1.75-0.795,2.773s0.264,1.948,0.795,2.773c0.531,0.826,1.262,1.469,2.189,1.93c0.93,0.459,1.977,0.69,3.137,0.69c1.162,0,2.207-0.231,3.137-0.69c0.928-0.461,1.658-1.104,2.189-1.93C102.141,16.645,102.408,15.72,102.408,14.696z M73.104,18.305l3.795,4.051h-3.484l-3.281-3.376c-0.166-0.227-0.434-0.358-0.713-0.354c-0.072,0.001-0.152,0.001-0.236,0.001H65.58c-0.182,0-0.328,0.147-0.328,0.329v3.399h-3.236V7.012h7.168c1.51,0,2.826,0.234,3.945,0.703c1.121,0.467,1.979,1.139,2.576,2.014c0.598,0.874,0.895,1.913,0.895,3.115c0,1.232-0.32,2.294-0.959,3.185c-0.578,0.808-1.387,1.43-2.426,1.863C73.055,17.959,73,18.163,73.104,18.305z M73.34,12.844c0-1.046-0.365-1.851-1.096-2.413c-0.729-0.563-1.799-0.843-3.211-0.843H65.58c-0.182,0-0.328,0.146-0.328,0.327v5.878c0,0.182,0.146,0.328,0.328,0.328h3.453c1.412,0,2.482-0.285,3.211-0.854C72.975,14.697,73.34,13.889,73.34,12.844z"/></svg></div>
+  <div class="fb"><span translate="no">2026 © Interio</span><span>Store concept by <b>Oaklines</b></span></div>
+</div></footer>
+<aside class="side" id="side" data-lenis-prevent aria-label="Menu">
+  <button class="x" data-act="close"><b>&times;</b> Close</button>
+  <form id="sf"><input id="q" type="search" placeholder="Search furniture" aria-label="Search"></form>
+  <nav id="nav"></nav>
+  <div class="sm"><button class="lg" data-act="lang" translate="no" style="align-self:flex-start;margin-bottom:8px">EN</button><a href="#/c/all">All furniture</a><a href="#/wishlist">Saved for later</a><a href="#/checkout">Checkout</a></div>
+  <div class="ct" translate="no">+370 659 85356<br>interio@interio.lt</div>
+</aside>
+<div class="ov" id="ov" data-act="close"></div>
+<aside class="drawer" id="drawer" data-lenis-prevent aria-label="Cart">
+  <div class="dh"><h3>Your cart</h3><button data-act="close" aria-label="Close">&times;</button></div>
+  <div class="db" id="dbody"></div>
+  <div class="df" id="dfoot"></div>
+</aside>
+<div class="toast" id="toast"></div>
+<div id="prog"></div>
+<button id="totop" data-act="top" aria-label="Back to top">&uarr;</button>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="tint" color-interpolation-filters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0" result="g"/><feComponentTransfer in="g" result="t"><feFuncR id="tfR" type="table" tableValues="0 1"/><feFuncG id="tfG" type="table" tableValues="0 1"/><feFuncB id="tfB" type="table" tableValues="0 1"/></feComponentTransfer><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 -4.62 -9.09 -1.69 0 15" result="m"/><feComposite in="t" in2="m" operator="in" result="tm"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="tm"/></feMerge></filter></svg>
+<script src="lenis.min.js"></script>
+<script src="data.js"></script>
+<script>
+const LT={
+'Corner sofas':'Kampai','Corner sofa':'Kampas','Sofas':'Sofos','Sofa':'Sofa','Armchairs':'Foteliai','Armchair':'Fotelis','Chairs':'Kėdės','Chair':'Kėdė','Tables':'Stalai','Table':'Stalas','Accessories':'Aksesuarai','Accessory':'Aksesuaras',
+'Corner side':'Kampo pusė','Left':'Kairė','Right':'Dešinė','Size':'Dydis','2 seats':'Dvivietė','3 seats':'Trivietė','4 seats':'Keturvietė','Fabric':'Audinys','Velvet':'Veliūras','Woven':'Austas audinys','Bouclé':'Buklė','Leather look':'Eko oda','Colour':'Spalva','As shown':'Kaip nuotraukoje','Colour preview only. Real photos are coming soon.':'Tik spalvos peržiūra. Tikros nuotraukos bus netrukus.','Sage':'Šalavijų žalia','Sand':'Smėlio','Cream':'Kreminė','Graphite':'Grafito','Terracotta':'Terakotos','Navy':'Tamsiai mėlyna','Sleeping function':'Miego funkcija','Without':'Be','With bed and storage':'Su miego funkcija ir patalynės dėže','Legs':'Kojelės','Black metal':'Juodas metalas','Oak wood':'Ąžuolas','Top finish':'Stalviršio apdaila','Oak':'Ąžuolas','Walnut':'Riešutmedis','Black':'Juoda','Small':'Mažas','Medium':'Vidutinis','Large':'Didelis',
+'New':'Nauja','from':'nuo','modular':'modulinė',
+'More than furniture. A story of your home.':'Baldai, kuriantys Jūsų namų istoriją.','Sofas, armchairs and tables, made in Lithuania since 1997.':'Sofos, foteliai ir stalai, gaminami Lietuvoje nuo 1997 metų.','View collection':'Peržiūrėti kolekciją','Collection':'Kolekcija','Shop by category':'Kategorijos','All furniture':'Visi baldai','Popular':'Populiaru','Loved right now':'Dabar mėgstamiausi','View all':'Žiūrėti visus','About us':'Apie mus','Since 1997':'Nuo 1997 metų','We make comfort for homes across Lithuania and Europe. We keep refining our designs, and we care about how we make them.':'Kuriame komfortą namams visoje Lietuvoje ir Europoje. Nuolat tobuliname savo gaminius ir rūpinamės tuo, kaip juos gaminame.','Making furniture since':'Gaminame baldus nuo','Models':'Modeliai','Showroom':'Salonas','Step in and feel at home':'Užsukite ir pasijuskite kaip namie','Address':'Adresas','Phone':'Telefonas','Hours':'Darbo laikas','Show on map':'Rodyti žemėlapyje',
+'Home':'Pradžia','Up to':'Iki','Featured':'Rekomenduojami','Price: low to high':'Kaina: nuo mažiausios','Price: high to low':'Kaina: nuo didžiausios','Name A to Z':'Pavadinimas A–Z','Nothing here yet':'Čia dar nieko nėra','Try another search or a higher price.':'Pabandykite kitą paiešką arba didesnę kainą.','See all furniture':'Žiūrėti visus baldus','Saved for later':'Išsaugoti baldai','Tap the heart on any piece to save it.':'Paspauskite širdelę prie baldo, kad jį išsaugotumėte.','Wishlist':'Norų sąrašas','Search':'Paieška',
+'incl. VAT, sample price':'su PVM, pavyzdinė kaina','In stock. Made to order in 4 to 6 weeks.':'Turime. Pagaminame per 4–6 savaites.','Add to cart':'Į krepšelį','Saved':'Išsaugota','Save for later':'Išsaugoti','Send enquiry':'Siųsti užklausą','See and try it in our showroom':'Apžiūrėkite ir išbandykite mūsų salone','Warranty and easy returns':'Garantija ir paprastas grąžinimas','Description':'Aprašymas','Models and dimensions':'Modeliai ir matmenys','Each model comes in several sizes. Ask us for the dimensions sheet (PDF) and we will help you pick the right one for your room.':'Kiekvienas modelis gaminamas kelių dydžių. Paprašykite matmenų lapo (PDF) ir padėsime išsirinkti tinkamą jūsų kambariui.','Delivery and payment':'Pristatymas ir apmokėjimas','Courier delivery to your door or free pickup at the showroom. Pay by bank transfer, by card, or when you pick up.':'Kurjeris pristatys iki durų arba atsiimkite nemokamai salone. Mokėkite banko pavedimu, kortele arba atsiimdami.','Furniture care':'Baldų priežiūra','Vacuum the fabric gently once a week. Wipe spills right away with a soft, damp cloth.':'Kartą per savaitę švelniai išsiurbkite audinį. Išsiliejusį skystį iš karto nuvalykite minkšta drėgna šluoste.','You may also like':'Jums taip pat gali patikti',
+'Your cart':'Jūsų krepšelis','Remove':'Pašalinti','Your cart is empty':'Jūsų krepšelis tuščias','Find a piece you love and add it here.':'Raskite patinkantį baldą ir įdėkite jį čia.','Subtotal':'Tarpinė suma','You get free delivery.':'Pristatymas nemokamas.','Checkout':'Užsakymas','Start shopping':'Pradėti apsipirkimą','Your order':'Jūsų užsakymas','Delivery':'Pristatymas','Free':'Nemokamai','Total':'Iš viso','Total:':'Iš viso:','Prices include VAT. Sample prices for this demo.':'Kainos su PVM. Šioje demonstracijoje kainos pavyzdinės.','Add something first, then come back here.':'Pirmiausia įdėkite prekę, tada grįžkite čia.',
+'1. Your details':'1. Jūsų duomenys','First name':'Vardas','Last name':'Pavardė','Email':'El. paštas','2. Delivery':'2. Pristatymas','Courier to your door':'Kurjeris iki durų','We call you to agree on the day.':'Paskambinsime suderinti dienos.','Pick up at the showroom':'Atsiėmimas salone','Street and house number':'Gatvė ir namo numeris','City':'Miestas','Post code':'Pašto kodas','Country':'Šalis','Lithuania':'Lietuva','Latvia':'Latvija','Estonia':'Estija','Poland':'Lenkija','Germany':'Vokietija','3. Payment':'3. Apmokėjimas','Bank transfer':'Banko pavedimas','We email you the invoice.':'Sąskaitą atsiųsime el. paštu.','Card':'Kortelė','In the live store you pay on a secure page of the payment provider. No card data is asked in this demo.':'Tikroje parduotuvėje mokėsite saugiame mokėjimų teikėjo puslapyje. Šioje demonstracijoje kortelės duomenų neprašome.','Pay at pickup':'Mokėjimas atsiimant','Cash or card in the showroom.':'Grynaisiais arba kortele salone.','Order note (optional)':'Pastaba (neprivaloma)','Place order':'Pateikti užsakymą','Demo only. Nothing is sent or charged.':'Tik demonstracija. Niekas nesiunčiama ir nenuskaitoma.',
+'Order received':'Užsakymas gautas','Thank you':'Ačiū','In the live store, a confirmation email would go to':'Tikroje parduotuvėje patvirtinimas būtų išsiųstas adresu','Showroom pickup':'Atsiėmimas salone','Courier delivery':'Kurjerio pristatymas','This is a concept demo. No order was placed and nothing was charged.':'Tai koncepcijos demonstracija. Užsakymas nepateiktas ir niekas nenuskaityta.','Back to the store':'Grįžti į parduotuvę','Removed from saved':'Pašalinta iš išsaugotų',
+'Menu':'Meniu','Close':'Uždaryti','Search furniture':'Ieškoti baldų','Open menu':'Atidaryti meniu','Cart':'Krepšelis','Help':'Pagalba','Warranty and returns':'Garantija ir grąžinimas','Projects':'Projektai','Store concept by':'Parduotuvės koncepcija:'
+};
+Object.assign(LT,{
+'Brands':'Gamintojai','All':'Visos','All brands':'Visi gamintojai','Brand website':'Gamintojo svetainė','About the brand':'Apie gamintoją','Brand':'Gamintojas',
+'Made to order in Italy. Delivery in 8 to 12 weeks.':'Gaminama pagal užsakymą Italijoje. Pristatymas per 8–12 savaičių.','White gloves delivery and assembly':'„Baltų pirštinių“ pristatymas ir surinkimas','See it in our Vilnius and Kaunas showrooms':'Apžiūrėkite mūsų salonuose Vilniuje ir Kaune',
+'Each model comes in many sizes and finishes. Our team will help you pick the right one for your room.':'Kiekvienas modelis gaminamas įvairių dydžių ir apdailų. Mūsų komanda padės išsirinkti tinkamą jūsų kambariui.',
+'Create a beautiful and cozy home.':'Sukurkite gražią ir jaukią namų aplinką.','Italian design furniture from over 30 leading makers.':'Itališko dizaino baldai iš daugiau nei 30 žinomų gamintojų.','Our brands':'Mūsų gamintojai','Partners':'Partneriai','About Interio':'Apie Interio',
+'We were among the first to bring Italian design furniture to Lithuania, and we have been doing it for more than 15 years.':'Esame vieni pirmųjų Lietuvos rinkoje pristatę itališko dizaino baldus. Sėkmingai dirbame daugiau negu 15 metų.',
+'Years of experience':'Metų patirtis','Showrooms':'Salonai','Visit us in Vilnius and Kaunas':'Aplankykite mus Vilniuje ir Kaune','Contact us':'Susisiekite',
+'We are the official representatives of leading Italian furniture makers in Lithuania.':'Esame oficialūs žinomų Italijos baldų gamintojų atstovai Lietuvoje.','Italian design furniture.':'Itališko dizaino baldai.','Since 2008 in Vilnius and Kaunas.':'Salonai Vilniuje ir Kaune.',
+'Store concept for Interio by Oaklines. Prices and options are samples. This is not the official Interio store and no real orders are taken.':'„Interio“ parduotuvės koncepcija, sukurta „Oaklines“. Kainos ir parinktys pavyzdinės. Tai nėra oficiali „Interio“ parduotuvė, tikri užsakymai nepriimami.',
+'Interio store concept by Oaklines':'Interio parduotuvės koncepcija | Oaklines','All categories':'Visos kategorijos','Categories':'Kategorijos',
+'Upholstery':'Apmušalas','Leather':'Oda','Finish':'Apdaila','Matt black':'Matinė juoda','Brushed bronze':'Šlifuota bronza','Top':'Stalviršis','Ceramic':'Keramika','Marble':'Marmuras','Glass':'Stiklas','Wood':'Mediena','Compact':'Kompaktiška','Standard':'Standartinė','Bed size':'Lovos dydis','Firmness':'Kietumas','Soft':'Minkštas','Medium firm':'Vidutinio kietumo','Firm':'Kietas','Layout':'Išplanavimas','Linear':'Linijinė','L-shape':'L formos','With island':'Su sala','Ivory':'Dramblio kaulo','Taupe':'Pilkšvai ruda','Fabric':'Audinys',
+'Italian brands':'Itališki gamintojai','Need help choosing?':'Reikia pagalbos renkantis?','Our team will help you plan your room, in the showroom or online.':'Mūsų komanda padės suplanuoti kambarį – salone arba nuotoliu.','Your configuration':'Jūsų konfigūracija','Type':'Tipas','Origin':'Kilmė','Italy':'Italija','Made to order':'Gaminama pagal užsakymą','Each piece is made for you in Italy.':'Kiekvienas baldas gaminamas jums Italijoje.','White gloves service':'„Baltų pirštinių“ paslauga','We deliver, assemble and take the packaging away.':'Pristatome, surenkame ir išvežame pakuotes.','Try it first':'Išbandykite prieš pirkdami','See it in our Vilnius and Kaunas showrooms.':'Apžiūrėkite mūsų salonuose Vilniuje ir Kaune.','More from':'Daugiau iš','View':'Žiūrėti','8 to 12 weeks':'8–12 savaičių','Back to top':'Į viršų','Italian design':'Itališkas dizainas','Models':'Modeliai','Address':'Adresas'
+});
+let lang=(()=>{try{return localStorage.getItem('interio_lang')||'lt'}catch(e){return 'lt'}})();
+const L=s=>lang==='lt'&&LT[s]||s;
+const pl=(n,f)=>n%10===1&&n%100!==11?f[0]:n%10>=2&&(n%100<10||n%100>=20)?f[1]:f[2];
+const mdl=n=>lang==='lt'?n+' '+pl(n,['modelis','modeliai','modelių']):n+' '+(n===1?'model':'models');
+const madeSub=n=>mdl(n)+(lang==='lt'?', gaminama pagal užsakymą Lietuvoje':', made to order in Lithuania');
+function tr(root){root=root||document.body;
+ const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;
+ while(n=w.nextNode()){const pe=n.parentElement;if(!pe||pe.closest('[translate=no],script,style'))continue;const src=n.__en!==undefined?n.__en:n.nodeValue,k=src.trim();if(!k)continue;
+  if(lang==='lt'&&LT[k]){n.__en=src;n.nodeValue=src.replace(k,LT[k])}else if(n.__en!==undefined)n.nodeValue=n.__en}
+ root.querySelectorAll('[placeholder],[aria-label],[title]').forEach(e=>{if(e.closest('[translate=no]'))return;e.__ea=e.__ea||{};['placeholder','aria-label','title'].forEach(a=>{if(!e.hasAttribute(a))return;const src=e.__ea[a]!==undefined?e.__ea[a]:e.getAttribute(a);if(lang==='lt'&&LT[src]){e.__ea[a]=src;e.setAttribute(a,LT[src])}else if(e.__ea[a]!==undefined)e.setAttribute(a,e.__ea[a])})});
+ document.documentElement.lang=lang;document.title=L('Interio store concept by Oaklines');
+ document.querySelectorAll('.lg').forEach(b=>b.textContent=lang==='lt'?'EN':'LT')}
+const SL=['hero','sofos','stalai','lovos','lauko-baldai'];
+const VIDEO=`<div class="sls">${SL.map((f,i)=>`<div class="sl${i?'':' on'}" style="background-image:url(site/${f}.jpg)"></div>`).join('')}</div><div class="dots">${SL.map((f,i)=>`<button class="${i?'':'on'}" data-act="slide" data-i="${i}" aria-label="Photo ${i+1}"><i></i></button>`).join('')}</div>`;
+let slI=0,slT;
+function slide(n){const a=document.querySelectorAll('.hero2 .sl'),d=document.querySelectorAll('.hero2 .dots button');if(!a.length)return;a.forEach((e,i)=>e.classList.toggle('was',i===slI));slI=(n+a.length)%a.length;const sn=document.getElementById('sln');if(sn)sn.textContent=String(slI+1).padStart(2,'0');a.forEach((e,i)=>e.classList.toggle('on',i===slI));d.forEach((e,i)=>e.classList.toggle('on',i===slI));clearTimeout(slT);slT=setTimeout(()=>slide(slI+1),6000)}
+slT=setTimeout(()=>slide(1),6000);
+const D=window.INTERIO;
+const ONE={sofos:['Sofa','Sofa'],'sofos-lovos':['Sofa bed','Sofa-lova'],foteliai:['Armchair','Fotelis'],kedes:['Chair','Kėdė'],'baro-kedes':['Bar stool','Baro kėdė'],stalai:['Table','Stalas'],'kavos-staliukai':['Coffee table','Kavos staliukas'],konsoles:['Console','Konsolė'],komodos:['Sideboard','Komoda'],'lentynos-ir-vitrinos':['Shelving','Lentyna'],'tv-staliukai':['TV stand','TV staliukas'],lovos:['Bed','Lova'],ciuziniai:['Mattress','Čiužinys'],sviestuvai:['Lamp','Šviestuvas'],veidrodziai:['Mirror','Veidrodis'],'interjero-aksesuarai':['Decor','Aksesuaras'],'lauko-baldai':['Outdoor furniture','Lauko baldai'],'ofiso-baldai':['Office furniture','Ofiso baldai'],virtuve:['Kitchen','Virtuvė']};
+const OPTS_BY={sofos:['size','uph','colour'],'sofos-lovos':['size','uph','colour'],foteliai:['uph','colour'],kedes:['uph2','colour','finish'],'baro-kedes':['uph2','colour','finish'],stalai:['tsize','top','finish'],'kavos-staliukai':['size2','top'],konsoles:['top','finish'],komodos:['size2','finish'],'lentynos-ir-vitrinos':['size2','finish'],'tv-staliukai':['size2','finish'],lovos:['bed','uph','colour'],ciuziniai:['msize','firm'],sviestuvai:['finish'],veidrodziai:['size2','finish'],'interjero-aksesuarai':['finish'],'lauko-baldai':['colour'],'ofiso-baldai':['size2','finish'],virtuve:['layout','finish']};
+const CATS={};Object.entries(D.cats).forEach(([k,c])=>{CATS[k]={slug:k,opts:OPTS_BY[k],get name(){return lang==='lt'?c.lt:c.en},get one(){return ONE[k][lang==='lt'?1:0]},get intro(){return lang==='lt'?c.il:c.ie}}});
+const OPT={
+ size:{label:'Size',ch:[['Compact',0],['Standard',400],['Large',900]]},
+ size2:{label:'Size',ch:[['Small',0],['Medium',120],['Large',260]]},
+ tsize:{label:'Size',ch:[['160 cm',0],['200 cm',350],['240 cm',700]]},
+ uph:{label:'Upholstery',ch:[['Fabric',0],['Velvet',150],['Bouclé',280],['Leather',900]]},
+ uph2:{label:'Upholstery',ch:[['Fabric',0],['Velvet',40],['Leather',160]]},
+ colour:{label:'Colour',sw:1,ch:[['Ivory','#EDE6D8'],['Taupe','#A69B8D'],['Sage','#8FB0AB'],['Graphite','#4A4A4D'],['Terracotta','#B4583A'],['Navy','#2F3E5C']]},
+ finish:{label:'Finish',ch:[['Matt black',0],['Oak',0],['Walnut',120],['Brushed bronze',180]]},
+ top:{label:'Top',ch:[['Ceramic',0],['Glass',0],['Wood',150],['Marble',600]]},
+ bed:{label:'Bed size',ch:[['160 × 200',0],['180 × 200',300],['200 × 200',550]]},
+ msize:{label:'Size',ch:[['160 × 200',0],['180 × 200',200],['200 × 200',380]]},
+ firm:{label:'Firmness',ch:[['Soft',0],['Medium firm',0],['Firm',0]]},
+ layout:{label:'Layout',ch:[['Linear',0],['L-shape',2500],['With island',5200]]}
+};
+Object.values(OPT).forEach(o=>{const l=o.label;Object.defineProperty(o,'label',{get:()=>L(l)})});
+const NEW=['158','013','180','140'];
+const P=D.items.map((it,i)=>({id:it.id,cat:it.cat,b:it.b,brand:D.brands[it.b],price:it.p,link:it.link,n:i,isNew:NEW.includes(it.id),img:'img/'+it.id+'_s.jpg',gal:['img/'+it.id],get name(){return it.m||CATS[it.cat].one}}));
+const byId=id=>P.find(p=>p.id===id);
+const descOf=p=>lang==='lt'?p.brand.lt:p.brand.en;
+const SHIP=89, FREE=3000;
+const eur=n=>lang==='lt'?n.toLocaleString('en-US').replace(/,/g,'\u00a0')+'\u00a0€':'€'+n.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get('interio_cart',[]).filter(i=>byId(i.id)&&i.o), wish=store.get('interio_wish',[]).filter(byId);
+let sel={}, qty=1, gi=0, view={sort:'feat',max:0,brand:''};
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg>';
+const IMGERR=' onerror="this.style.visibility=\'hidden\'"';
+
+function card(p){return `<article class="pc"><div class="iw"><a class="im" href="#/p/${p.id}"><img loading="lazy" src="${p.img}" alt="${esc(p.name)}"${IMGERR}></a>${p.isNew?'<span class="tag">New</span>':''}
+<button class="heart ${wish.includes(p.id)?'on':''}" data-act="wish" data-id="${p.id}" aria-label="Save ${esc(p.name)}">${HEART}</button>
+<button class="qa" data-act="qadd" data-id="${p.id}"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11H6.2L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Add to cart</span></button></div>
+<a href="#/p/${p.id}" class="meta"><div><small class="br" translate="no">${esc(p.brand.name)}</small><h3 translate="no">${esc(p.name)}</h3></div><div class="pr"><i>from</i> ${eur(p.price)}</div></a></article>`}
+
+const CTXT={corner:'Roomy corner sofas in many shapes and sizes. Pick the side, the fabric and the colour, and we make it for you.',sofa:'Two, three or four seats. With or without a bed. Dozens of fabrics, so the result is always yours.',arm:'A quiet corner to read, rest or have a coffee. Soft shapes that fit any room.',chair:'Simple, sturdy dining chairs that work with any table.',table:'Solid tables for everyday meals and long evenings. Many of them extend when guests come.',acc:'Small details that finish the room.'};
+function band(k,flip){const c=CATS[k];return `<section class="band${flip?' flip':''}"><a class="bimg" href="#/c/${k}"><img loading="lazy" src="site/${k}.jpg" alt=""></a><div class="btxt"><small class="eb" translate="no">${mdl(P.filter(p=>p.cat===k).length)}</small><h2 translate="no">${c.name}</h2><p translate="no">${esc(c.intro)}</p><a class="btn white" href="#/c/${k}">View</a></div></section>`}
+function home(){
+ const ks=Object.keys(CATS);
+ const cats=ks.map((k,i)=>`<a class="hc" href="#/c/${k}"><img loading="lazy" src="site/${k}.jpg" alt=""${IMGERR}><i translate="no">${String(i+1).padStart(2,'0')}</i><span><b translate="no">${CATS[k].name}</b><small translate="no">${mdl(P.filter(p=>p.cat===k).length)}</small></span></a>`).join('');
+ const feat=['158','013','180','140','200'].map(byId).filter(Boolean).map(card).join('');
+ const logos=Object.entries(D.brands).map(([k,b])=>`<a href="#/b/${k}" title="${esc(b.name)}" translate="no"><img src="logos/${b.logo}" alt="${esc(b.name)}"></a>`).join('');
+ const words=ks.map(k=>`<span>${CATS[k].name}</span>`).join('');
+ return `<div class="hero2"><div class="h2t"><small class="eb">Italian design</small><h1>Create a beautiful and cozy home.</h1><p>Italian design furniture from over 30 leading makers.</p><div class="acts"><a class="btn" href="#/c/all">View collection</a><a class="lnk" href="#/brands">Brands</a></div><div class="h2c" translate="no"><b id="sln">01</b><i></i><span>${String(SL.length).padStart(2,'0')}</span></div></div><div class="h2m">${VIDEO}</div></div>
+<div class="tm" translate="no" aria-hidden="true"><div>${words}${words}</div></div>
+<section class="blk"><div class="wrap"><div class="sh"><div><small class="eb">Collection</small><h2>Categories</h2></div><div class="arr"><button data-act="hs" data-d="-1" aria-label="Back">&larr;</button><button data-act="hs" data-d="1" aria-label="Next">&rarr;</button></div></div></div><div class="hs" id="hs">${cats}</div></section>
+${band('sofos')}
+<section class="blk"><div class="wrap"><div class="sh"><div><small class="eb">Popular</small><h2>Loved right now</h2></div><a class="lnk" href="#/c/all">View all</a></div><div class="pop">${feat}</div></div></section>
+<section class="blk mqs"><div class="wrap"><div class="sh"><div><small class="eb">Partners</small><h2>Our brands</h2></div><a class="lnk" href="#/brands">All brands</a></div></div><div class="mq"><div>${logos}${logos}</div></div></section>
+<div class="duo">${band('lovos')}${band('lauko-baldai',1)}</div>
+<section class="blk stmt"><div class="wrap"><small class="eb">About Interio</small><p class="big">We were among the first to bring Italian design furniture to Lithuania, and we have been doing it for more than 15 years.</p><div class="facts"><div><b>15</b><span>Years of experience</span></div><div><b>${Object.keys(D.brands).length}</b><span>Italian brands</span></div><div><b>${P.length}</b><span>Models</span></div></div></div></section>
+<section class="blk dark"><div class="wrap"><div class="sh"><div><small class="eb">Showrooms</small><h2>Visit us in Vilnius and Kaunas</h2></div><a class="lnk" href="mailto:interio@interio.lt">Contact us</a></div><div class="srow" translate="no"><div><b>Vilnius</b><p>K. Kalinausko g. 20</p><p>I–V 10:00–18:00, VI 10:00–15:00</p><p>+370 659 85356</p></div><div><b>Vilnius</b><p>„Domus galerija“, P. Lukšio g. 32</p><p>I–V 10:00–19:00, VI 10:00–18:00</p><p>+370 659 05332</p></div><div><b>Kaunas</b><p>Savanorių pr. 267</p><p>I–V 09:00–18:00, VI 10:00–15:00</p><p>+370 37 424676</p></div></div></div></section>`}
+
+function brandsPage(){const bs=Object.entries(D.brands).sort((a,b)=>a[1].name.localeCompare(b[1].name));
+ return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / <span>Brands</span></div><div class="ph"><div><h1>Brands</h1><p>We are the official representatives of leading Italian furniture makers in Lithuania.</p></div></div><div class="bgrid">${bs.map(([k,b])=>`<a class="bt" href="#/b/${k}" translate="no"><span><img loading="lazy" src="logos/${b.logo}" alt=""></span><b>${esc(b.name)}</b><small>${mdl(P.filter(p=>p.b===k).length)}</small></a>`).join('')}</div></div>`}
+
+function listing(title,sub,items,crumb,noBrand){
+ const hi=Math.max(...items.map(p=>p.price),0), lo=Math.min(...items.map(p=>p.price));
+ if(!view.max||view.max>hi||view.max<lo)view.max=hi;
+ const bs=[...new Set(items.map(p=>p.b))].sort((a,b)=>D.brands[a].name.localeCompare(D.brands[b].name));
+ if(view.brand&&!bs.includes(view.brand))view.brand='';
+ let l=items.filter(p=>p.price<=view.max&&(!view.brand||p.b===view.brand));
+ const s=view.sort;l.sort((a,b)=>s==='asc'?a.price-b.price:s==='desc'?b.price-a.price:s==='name'?a.name.localeCompare(b.name):a.n-b.n);
+ return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / <span>${esc(crumb)}</span></div><div class="ph"><div><h1 translate="no">${esc(L(title))}</h1><p translate="no">${esc(L(sub))}</p></div>
+${items.length>1?`<div class="bar">${!noBrand&&bs.length>1?`<select id="brand" aria-label="Brand"><option value="">All brands</option>${bs.map(b=>`<option value="${b}" translate="no"${b===view.brand?' selected':''}>${esc(D.brands[b].name)}</option>`).join('')}</select>`:''}<label>Up to <b>${eur(view.max)}</b> <input type="range" id="max" min="${lo}" max="${hi}" step="10" value="${view.max}"></label><select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option><option value="name">Name A to Z</option></select></div>`:''}</div>
+${l.length?`<p class="cnt" translate="no">${mdl(l.length)}</p><div class="grid" style="padding-bottom:90px">${l.map(card).join('')}</div>`:`<div class="empty"><h3>Nothing here yet</h3><p>Try another search or a higher price.</p><br><a class="btn" href="#/c/all">See all furniture</a></div>`}</div>`}
+
+function tint(){return false}
+function optPrice(p){return p.price+CATS[p.cat].opts.reduce((t,k)=>{const o=OPT[k];return t+(o.sw?0:o.ch[sel[k]][1])},0)}
+function product(p){
+ const c=CATS[p.cat];
+ const groups=c.opts.map(k=>{const o=OPT[k],cur=o.ch[sel[k]];
+  return `<div class="og"><div class="lab"><b>${o.label}</b><span>${cur[0]}</span></div><div class="pills">${o.ch.map((ch,i)=>o.sw?`<button class="sw ${i===sel[k]?'on':''}${ch[1]==='as'?' as':''}" style="background:${ch[1]==='as'?'':ch[1]}" title="${ch[0]}" aria-label="${ch[0]}" data-act="opt" data-k="${k}" data-i="${i}"></button>`:`<button class="pill ${i===sel[k]?'on':''}" data-act="opt" data-k="${k}" data-i="${i}">${ch[0]}${ch[1]?`<small>+${eur(ch[1])}</small>`:''}</button>`).join('')}</div></div>`}).join('');
+ const rel=P.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3),more=P.filter(x=>x.b===p.b&&x.id!==p.id&&!rel.includes(x)).slice(0,3);
+ const cfg=c.opts.map(k=>`<div><dt>${OPT[k].label}</dt><dd>${L(OPT[k].ch[sel[k]][0])}</dd></div>`).join('');
+ const extra=`<div class="spec" translate="no"><h3>${L('Your configuration')}</h3><dl><div><dt>${L('Brand')}</dt><dd>${esc(p.brand.name)}</dd></div><div><dt>${L('Type')}</dt><dd>${c.one}</dd></div>${cfg}<div><dt>${L('Origin')}</dt><dd>${L('Italy')}</dd></div><div><dt>${L('Delivery')}</dt><dd>${L('8 to 12 weeks')}</dd></div></dl></div><div class="tiles"><div><i>01</i><b>Made to order</b><p>Each piece is made for you in Italy.</p></div><div><i>02</i><b>White gloves service</b><p>We deliver, assemble and take the packaging away.</p></div><div><i>03</i><b>Try it first</b><p>See it in our Vilnius and Kaunas showrooms.</p></div></div>`;
+ return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / <a href="#/c/${c.slug}">${c.name}</a> / <span translate="no">${esc(p.name)}</span></div>
+<div class="pd"><div class="gal${tint(p)?' tinted':''}"><div class="main"><img id="mainimg" src="${p.gal[gi]}.jpg" alt="${esc(p.name)}"${IMGERR}></div>${p.gal.length>1?`<div class="thumbs">${p.gal.map((g,i)=>`<button class="${i===gi?'on':''}" data-act="img" data-i="${i}" aria-label="Photo ${i+1}"><img loading="lazy" src="${g}_s.jpg" alt=""${IMGERR}></button>`).join('')}</div>`:''}${extra}</div>
+<div class="info"><h1 translate="no">${esc(p.name)}</h1><div class="sub" translate="no"><a href="#/b/${p.b}">${esc(p.brand.name)}</a> · ${c.one}</div><div class="price">${eur(optPrice(p))}<small>incl. VAT, sample price</small></div><div class="stock">Made to order in Italy. Delivery in 8 to 12 weeks.</div>
+${groups}
+<div class="buy"><div class="qty"><button data-act="q" data-d="-1" aria-label="Less">&minus;</button><span>${qty}</span><button data-act="q" data-d="1" aria-label="More">+</button></div><button class="btn full" data-act="add" data-id="${p.id}"><span>Add to cart</span>&nbsp;&middot; ${eur(optPrice(p)*qty)}</button></div>
+<div style="display:flex;gap:10px"><button class="btn line full" data-act="wish" data-id="${p.id}">${wish.includes(p.id)?'Saved':'Save for later'}</button><a class="btn line full" href="mailto:interio@interio.lt?subject=${encodeURIComponent('Enquiry: '+p.name)}">Send enquiry</a></div>
+<ul class="perks"><li translate="no">${lang==='lt'?'Nemokamas pristatymas užsakymams nuo '+eur(FREE):'Free delivery on orders over '+eur(FREE)}</li><li>White gloves delivery and assembly</li><li>See it in our Vilnius and Kaunas showrooms</li></ul><br>
+<details open><summary>About the brand</summary><p translate="no"><img class="blogo" src="logos/${p.brand.logo}" alt="${esc(p.brand.name)}">${esc(descOf(p))}</p><p><a class="lnk" href="${esc(p.link)}" target="_blank" rel="noopener">Brand website</a></p></details>
+<details><summary>Models and dimensions</summary><p>Each model comes in many sizes and finishes. Our team will help you pick the right one for your room.</p></details>
+<details><summary>Delivery and payment</summary><p>Courier delivery to your door or free pickup at the showroom. Pay by bank transfer, by card, or when you pick up.</p></details>
+<details><summary>Furniture care</summary><p>Vacuum the fabric gently once a week. Wipe spills right away with a soft, damp cloth.</p></details></div></div>
+${rel.length?`<div class="sh"><h2>You may also like</h2></div><div class="grid" style="padding-bottom:70px">${rel.map(card).join('')}</div>`:''}${more.length?`<div class="sh"><h2 translate="no">${L('More from')} ${esc(p.brand.name)}</h2><a class="lnk" href="#/b/${p.b}">View all</a></div><div class="grid" style="padding-bottom:90px">${more.map(card).join('')}</div>`:''}</div>`}
+
+function line(i){const p=byId(i.id);return {p,unit:i.unit,sum:i.unit*i.qty}}
+const subtotal=()=>cart.reduce((t,i)=>t+i.unit*i.qty,0);
+const count=()=>cart.reduce((t,i)=>t+i.qty,0);
+function drawCart(){
+ $('#cb').textContent=count()||'';$('#wb').textContent=wish.length||'';
+ $('#dbody').innerHTML=cart.length?cart.map((i,n)=>{const p=byId(i.id);return `<div class="ci"><a href="#/p/${p.id}" data-act="close"><img src="${p.img}" alt=""${IMGERR}></a><div><h4 translate="no">${esc(p.name)}</h4><div class="o">${esc(lab(i))}</div><div class="row"><div style="display:flex;align-items:center"><div class="qty"><button data-act="cq" data-n="${n}" data-d="-1">&minus;</button><span>${i.qty}</span><button data-act="cq" data-n="${n}" data-d="1">+</button></div><button class="rm" data-act="rm" data-n="${n}">Remove</button></div><b>${eur(i.unit*i.qty)}</b></div></div></div>`}).join(''):`<div class="empty"><h3>Your cart is empty</h3><p>Find a piece you love and add it here.</p></div>`;
+ const s=subtotal(),left=FREE-s;
+ $('#dfoot').innerHTML=cart.length?`<div class="tot"><span>Subtotal</span><b>${eur(s)}</b></div><p class="note">${left>0?(lang==='lt'?`Iki nemokamo pristatymo trūksta ${eur(left)}.`:`Add ${eur(left)} more for free delivery.`):'You get free delivery.'}</p><a class="btn full" href="#/checkout" data-act="close">Checkout</a>`:`<a class="btn full line" href="#/c/all" data-act="close">Start shopping</a>`;tr($('#drawer'))}
+function lab(i){const c=CATS[byId(i.id).cat];return c.opts.map(k=>L(OPT[k].ch[i.o[k]][0])).join(', ')}
+function save(){store.set('interio_cart',cart);store.set('interio_wish',wish);drawCart()}
+function summary(ship){const s=subtotal();return `<div class="box"><h3>Your order</h3>${cart.map(i=>{const p=byId(i.id);return `<div class="ci" style="grid-template-columns:70px 1fr"><img src="${p.img}" alt=""${IMGERR}><div><div class="row"><h4 translate="no">${esc(p.name)} <small style="font-size:13px;font-weight:400;color:var(--soft)">&times; ${i.qty}</small></h4><b>${eur(i.unit*i.qty)}</b></div><div class="o">${esc(lab(i))}</div></div></div>`}).join('')}<br><div class="tot"><span>Subtotal</span><span>${eur(s)}</span></div><div class="tot"><span>Delivery</span><span id="shipv">${ship?eur(ship):'Free'}</span></div><div class="tot big"><span>Total</span><span id="totv">${eur(s+ship)}</span></div><p class="note">Prices include VAT. Sample prices for this demo.</p></div>`}
+const shipCost=()=>{const m=document.querySelector('input[name=ship]:checked');return (m&&m.value==='pickup')||subtotal()>=FREE?0:SHIP};
+function checkout(){
+ if(!cart.length)return `<div class="wrap"><div class="empty" style="padding:110px 0"><h3>Your cart is empty</h3><p>Add something first, then come back here.</p><br><a class="btn" href="#/c/all">Start shopping</a></div></div>`;
+ const free=subtotal()>=FREE;
+ return `<div class="wrap"><div class="crumb"><a href="#/">Home</a> / Checkout</div><div class="ph"><h1>Checkout</h1></div><form class="co" id="cof"><div>
+<div class="box"><h3>1. Your details</h3><div class="fg"><div class="field"><label>First name</label><input required name="fn" autocomplete="given-name"></div><div class="field"><label>Last name</label><input required name="ln" autocomplete="family-name"></div><div class="field"><label>Email</label><input required type="email" name="em" autocomplete="email"></div><div class="field"><label>Phone</label><input required type="tel" name="ph" autocomplete="tel"></div></div></div>
+<div class="box"><h3>2. Delivery</h3><label class="radio"><input type="radio" name="ship" value="courier" checked><div><b>Courier to your door</b><span>We call you to agree on the day.</span></div><em>${free?'Free':eur(SHIP)}</em></label><label class="radio"><input type="radio" name="ship" value="pickup"><div><b>Pick up at the showroom</b><span>K. Kalinausko g. 20, Vilnius</span></div><em>Free</em></label><br>
+<div class="fg" id="addr"><div class="field w"><label>Street and house number</label><input required name="st" autocomplete="street-address"></div><div class="field"><label>City</label><input required name="ct" autocomplete="address-level2"></div><div class="field"><label>Post code</label><input required name="pc" autocomplete="postal-code"></div><div class="field w"><label>Country</label><select name="co"><option>Lithuania</option><option>Latvia</option><option>Estonia</option><option>Poland</option><option>Germany</option></select></div></div></div>
+<div class="box"><h3>3. Payment</h3><label class="radio"><input type="radio" name="pay" value="Bank transfer" checked><div><b>Bank transfer</b><span>We email you the invoice.</span></div></label><label class="radio"><input type="radio" name="pay" value="Card"><div><b>Card</b><span>In the live store you pay on a secure page of the payment provider. No card data is asked in this demo.</span></div></label><label class="radio"><input type="radio" name="pay" value="Pay at pickup"><div><b>Pay at pickup</b><span>Cash or card in the showroom.</span></div></label><div class="field" style="margin-top:12px"><label>Order note (optional)</label><textarea name="nt" rows="3"></textarea></div></div>
+</div><div style="position:sticky;top:104px"><div id="sum">${summary(free?0:SHIP)}</div><button class="btn full" type="submit">Place order</button><p class="note" style="text-align:center">Demo only. Nothing is sent or charged.</p></div></form></div>`}
+function done(o){return `<div class="wrap"><div class="done"><div class="eyebrow">Order received</div><h1 translate="no">${L('Thank you')}, ${esc(o.fn)}.</h1><div class="num">${o.num}</div><p>In the live store, a confirmation email would go to <b>${esc(o.em)}</b>.<br>Total: <b>${eur(o.total)}</b> &middot; <span>${esc(o.pay)}</span> &middot; <span>${o.ship==='pickup'?'Showroom pickup':'Courier delivery'}</span></p><p class="note">This is a concept demo. No order was placed and nothing was charged.</p><br><a class="btn" href="#/">Back to the store</a></div></div>`}
+
+let lastOrder=null,lastHome=false;
+function hdState(){$('#hd').classList.toggle('sm',scrollY>120)}
+addEventListener('scroll',hdState,{passive:true});
+function route(){let isHome=false;
+ const h=location.hash.replace(/^#\/?/,''),[a,b]=h.split('/'),app=$('#app');let html,active='';
+ if(a==='c'){const k=Object.keys(CATS).find(k=>CATS[k].slug===b);active=b;
+  html=k?listing(CATS[k].name,CATS[k].intro,P.filter(p=>p.cat===k),CATS[k].name):listing('All furniture','Italian design furniture from over 30 leading makers.',P,'All furniture')}
+ else if(a==='brands'){active='brands';html=brandsPage()}
+ else if(a==='b'&&D.brands[b]){const br=D.brands[b];active='brands';html=listing(br.name,lang==='lt'?br.lt:br.en,P.filter(p=>p.b===b),br.name,true)}
+ else if(a==='p'&&byId(b))html=product(byId(b));
+ else if(a==='wishlist')html=listing('Saved for later',wish.length?mdl(wish.length):'Tap the heart on any piece to save it.',wish.map(byId),'Wishlist');
+ else if(a==='search'){const q=decodeURIComponent(b||'').toLowerCase().trim();const r=P.filter(p=>(p.name+' '+p.brand.name+' '+CATS[p.cat].name+' '+CATS[p.cat].one).toLowerCase().includes(q));html=listing(L('Search')+': '+q,mdl(r.length),r,'Search')}
+ else if(a==='checkout')html=checkout();
+ else if(a==='done'&&lastOrder)html=done(lastOrder);
+ else{html=home();isHome=true}
+ if(isHome&&app.querySelector('.hero2')&&lastHome)return hdState();
+ lastHome=isHome;document.body.classList.toggle('home',isHome);
+ app.innerHTML=html;hdState();tr(app);if(animNext){animNext=false;reveal(app);if(!RM&&app.animate)app.animate([{opacity:0},{opacity:1}],{duration:380,easing:'ease-out'})}fx();
+ const so=$('#sort');if(so)so.value=view.sort;
+ document.querySelectorAll('a[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===active));
+}
+let lastHash='',animNext=true;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis=(!RM&&window.Lenis)?new Lenis({lerp:.085,wheelMultiplier:.95}):null;
+if(lenis){const raf=t=>{lenis.raf(t);requestAnimationFrame(raf)};requestAnimationFrame(raf)}
+const io=RM?null:new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');if(el.classList.contains('ws'))return;if(el.dataset.cnt)countUp(el);setTimeout(()=>el.classList.remove('rv','in','rvi'),1500+(parseFloat(el.style.transitionDelay)||0)*1000)}),{rootMargin:'0px 0px -8% 0px',threshold:.08});
+function splitW(el){if(el.dataset.sp)return;el.dataset.sp=1;el.innerHTML=el.textContent.trim().split(/\s+/).map((w,i)=>'<span class="w"><span style="transition-delay:'+(i*45)+'ms">'+esc(w)+'</span></span>').join(' ')}
+function reveal(root){if(!io)return;root.querySelectorAll('.sh h2,.stmt .big,.btxt h2,.ph h1,.info h1,.cta h3').forEach(el=>{splitW(el);el.classList.add('ws');io.observe(el)});root.querySelectorAll('.sh,.hc,.pc,.mq,.stmt .big,.facts,.srow>div,.h2m,.ph,.crumb,.gal,.info,.box,.done,.empty,.fgd>div,.bt').forEach(el=>{if(el.classList.contains('rv'))return;const sib=[...el.parentElement.children].filter(x=>x.tagName===el.tagName&&x.className.split(' ')[0]===el.className.split(' ')[0]);const i=sib.indexOf(el);el.classList.add('rv');el.style.transitionDelay=(el.classList.contains('hc')?Math.min(i,5):Math.min(i,8)%(el.classList.contains('pc')?3:el.classList.contains('bt')?5:9))*0.07+'s';io.observe(el)});
+ root.querySelectorAll('.feat .ph2').forEach(el=>{el.classList.add('rv','rvi');io.observe(el)});
+ root.querySelectorAll('.facts b').forEach(el=>{el.dataset.cnt=el.textContent;io.observe(el)})}
+function countUp(el){const to=parseInt(el.dataset.cnt,10);if(!to)return;const from=to>1000?to-40:0,t0=performance.now(),d=1400;const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=Math.round(from+(to-from)*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+let pxEls=[];function fx(){pxEls=RM?[]:[...document.querySelectorAll('.ph2.cover img,.bimg img')];px()}
+function px(){const vh=innerHeight;pxEls.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;const k=(r.top+r.height/2-vh/2)/vh;im.style.transform='translate3d(0,'+(k*-9).toFixed(2)+'%,0) scale(1.2)'});const pg=document.documentElement.scrollHeight-vh;$('#prog').style.transform='scaleX('+(pg>0?Math.min(1,scrollY/pg):0).toFixed(4)+')';$('#totop').classList.toggle('on',scrollY>700);const h=document.querySelector('.hero .wrap');if(h&&!RM&&scrollY<vh){h.style.transform='translate3d(0,'+(scrollY*.28).toFixed(1)+'px,0)';h.style.opacity=Math.max(0,1-scrollY/(vh*.7)).toFixed(3)}}
+addEventListener('scroll',()=>requestAnimationFrame(px),{passive:true});
+function nav(){const h=location.hash;const a=h.split('/')[1];if(h!==lastHash){if(a==='p'){const p=byId(h.split('/')[2]);sel={};if(p)CATS[p.cat].opts.forEach(k=>sel[k]=0);qty=1;gi=0}view={sort:'feat',max:0,brand:''};lenis?lenis.scrollTo(0,{immediate:true,force:true}):window.scrollTo(0,0);lastHash=h;animNext=true}route()}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2200)}
+function drawer(on){$('#side').classList.remove('on');$('#drawer').classList.toggle('on',on);$('#ov').classList.toggle('on',on);if(lenis)on?lenis.stop():lenis.start()}
+function side(on){$('#drawer').classList.remove('on');$('#side').classList.toggle('on',on);$('#ov').classList.toggle('on',on);if(lenis)on?lenis.stop():lenis.start();if(on)setTimeout(()=>$('#q').focus(),350)}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('[data-act]');if(!t)return;const d=t.dataset;
+ switch(d.act){
+  case'open':drawer(true);break;
+  case'menu':side(true);break;
+  case'lang':lang=lang==='lt'?'en':'lt';try{localStorage.setItem('interio_lang',lang)}catch(e){}lastHome=false;animNext=true;buildNav();route();drawCart();tr();break;
+  case'slide':slide(+d.i);break;
+  case'top':lenis?lenis.scrollTo(0,{duration:1.2}):window.scrollTo({top:0,behavior:'smooth'});break;
+  case'hs':{const h=$('#hs');h.scrollBy({left:+d.d*h.clientWidth*.7,behavior:'smooth'});break}
+  case'close':drawer(false);break;
+  case'opt':sel[d.k]=+d.i;route();break;
+  case'img':gi=+d.i;route();break;
+  case'q':qty=Math.max(1,Math.min(20,qty+ +d.d));route();break;
+  case'add':{const p=byId(d.id),c=CATS[p.cat],key=JSON.stringify(sel),unit=optPrice(p);
+   const ex=cart.find(i=>i.id===p.id&&JSON.stringify(i.o)===key);ex?ex.qty+=qty:cart.push({id:p.id,o:{...sel},unit,qty});qty=1;save();route();drawer(true);break}
+  case'qadd':{const p=byId(d.id),o={};CATS[p.cat].opts.forEach(k=>o[k]=0);const key=JSON.stringify(o),ex=cart.find(i=>i.id===p.id&&JSON.stringify(i.o)===key);ex?ex.qty++:cart.push({id:p.id,o,unit:p.price,qty:1});save();drawer(true);break}
+  case'cq':{const i=cart[+d.n];i.qty+= +d.d;if(i.qty<1)cart.splice(+d.n,1);save();if(location.hash.includes('checkout'))route();break}
+  case'rm':cart.splice(+d.n,1);save();if(location.hash.includes('checkout'))route();break;
+  case'wish':e.preventDefault();{const i=wish.indexOf(d.id);i<0?wish.push(d.id):wish.splice(i,1);toast(L(i<0?'Saved':'Removed from saved'));save();if(/wishlist|\/p\//.test(location.hash))route();else document.querySelectorAll('.heart[data-id="'+d.id+'"]').forEach(b=>b.classList.toggle('on',i<0));break}
+ }
+});
+document.addEventListener('input',e=>{if(e.target.id==='max'){view.max=+e.target.value;route();const m=$('#max');if(m)m.focus()}});
+document.addEventListener('change',e=>{
+ if(e.target.id==='sort'){view.sort=e.target.value;route()}
+ if(e.target.id==='brand'){view.brand=e.target.value;view.max=0;route()}
+ if(e.target.name==='ship'){const pick=e.target.value==='pickup',ad=$('#addr');ad.style.display=pick?'none':'';ad.querySelectorAll('input').forEach(i=>i.required=!pick);const s=shipCost();$('#shipv').textContent=s?eur(s):L('Free');$('#totv').textContent=eur(subtotal()+s)}
+});
+document.addEventListener('submit',e=>{
+ e.preventDefault();
+ if(e.target.id==='sf'){const q=$('#q').value.trim();if(q){location.hash='#/search/'+encodeURIComponent(q);drawer(false)}return}
+ if(e.target.id==='cof'){const f=new FormData(e.target);lastOrder={fn:f.get('fn'),em:f.get('em'),pay:f.get('pay'),ship:f.get('ship'),total:subtotal()+shipCost(),num:'DEMO-'+Math.floor(10000+Math.random()*89999)};cart=[];save();location.hash='#/done'}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')drawer(false)});
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!RM)addEventListener('mousemove',e=>{const z=e.target.closest&&e.target.closest('.gal .main');if(z){const r=z.getBoundingClientRect(),im=z.querySelector('img');im.style.transformOrigin=((e.clientX-r.left)/r.width*100).toFixed(1)+'% '+((e.clientY-r.top)/r.height*100).toFixed(1)+'%';z.classList.add('zoom')}else{const zz=document.querySelector('.gal .main.zoom');if(zz)zz.classList.remove('zoom')}},{passive:true});
+const MAIN=['sofos','foteliai','kedes','stalai','lovos','lauko-baldai'];
+function buildNav(){const lk=k=>`<a href="#/c/${k}" data-s="${k}" translate="no">${CATS[k].name}</a>`;
+ $('#topnav').innerHTML=MAIN.map(lk).join('')+`<a href="#/brands" data-s="brands" translate="no">${L('Brands')}</a><button data-act="menu" translate="no">${L('All')} +</button>`;
+ $('#nav').innerHTML=Object.keys(CATS).map(lk).join('')+`<a href="#/brands" data-s="brands" translate="no">${L('Brands')}</a>`;
+ $('#fnav').innerHTML=MAIN.concat(['sviestuvai','virtuve']).map(lk).join('')}
+buildNav();
+window.addEventListener('hashchange',()=>{drawer(false);nav()});drawCart();nav();tr();reveal(document.querySelector('footer'));
+(function(){const t0=performance.now(),pre=$('#pre');let fin=false;if(lenis)lenis.stop();
+ function go(){if(fin)return;fin=true;setTimeout(()=>{pre.classList.add('out');document.body.classList.add('ready');if(lenis&&!$('#drawer').classList.contains('on')&&!$('#side').classList.contains('on'))lenis.start();setTimeout(()=>pre.remove(),1100)},Math.max(0,1300-(performance.now()-t0)))}
+ const im=new Image();im.onload=im.onerror=go;im.src='site/'+SL[0]+'.jpg';setTimeout(go,3500)})();
+</script>
+</body>
+</html>
